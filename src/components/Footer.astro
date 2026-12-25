@@ -1,11 +1,14 @@
 ---
 import { SITE_CONFIG } from '../config/site';
-const year = new Date().getFullYear();
+const year=new Date().getFullYear();
 ---
-<footer style="border-top:1px solid var(--border);margin-top:48px;padding:24px 0;color:var(--muted)">
-  <div class="container">
-    <p>{SITE_CONFIG.name} · <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a></p>
-    <p><a href="/">首页</a> · <a href="/articles/">全部文章</a> · <a href="/sitemap-index.xml">网站地图</a></p>
-    <p>© {year} {SITE_CONFIG.name}</p>
-  </div>
-</footer>
+<footer><div class="container inner">
+ <div><strong>{SITE_CONFIG.name}</strong><p class="muted">精准获客 · 精准客源 · 按天交付</p></div>
+ <nav><a href="/">首页</a><a href="/#services">服务方式</a><a href="/articles/">专题文章</a><a href="/#contact">联系咨询</a><a href="/sitemap-index.xml">网站地图</a></nav>
+ <p class="muted">© {year} {SITE_CONFIG.name}</p>
+</div></footer>
+<style>
+footer{margin-top:72px;background:var(--slate);color:#e9e4da;padding:42px 0 30px}
+.inner{display:grid;gap:16px}footer .muted{color:#b9c2bd}nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#e9e4da;text-decoration:none}nav a:hover{text-decoration:underline}
+</style>

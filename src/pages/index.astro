@@ -1,28 +1,70 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactBox from '../components/ContactBox.astro';
 import { SITE_CONFIG } from '../config/site';
 import { getCollection } from 'astro:content';
-const articles = (await getCollection('articles')).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf()).slice(0,6);
-const faqs = [
-  { q: '新站点上线后多久能被 Google 收录？', a: '绑定 GSC 并提交 sitemap-index.xml 后，结构清晰的静态站通常数天至两周内开始首批收录。' },
-  { q: '为什么优先选择静态架构？', a: '无需动态查数据库，配合边缘 CDN 实现极低 TTFB，对核心网页指标友好。' },
+const articles=(await getCollection('articles')).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf()).slice(0,3);
+const faqs=[
+ {q:'精准获客和买流量有什么区别？',a:'精准获客先确定行业与目标人群，再对接指定平台里正在活跃的用户，交付的是可沟通、可跟进的精准客源，而不是泛流量或曝光。'},
+ {q:'你们是帮我推广 App 吗？',a:'不是。你指定哪个 App、小程序、直播间或网站，我们对接的是里面正在活跃的用户，按你的行业筛选对口人群。'},
+ {q:'不限行业吗？',a:'不限行业。教育、房产、装修、金融、医美、本地服务等都可以先说明目标人群，我们再确认筛选方式与交付节奏。'},
+ {q:'怎么交付？',a:'确认行业、平台与每天需要的量后，按天整理交付，你可以直接精聊或电话跟进。'},
 ];
-const jsonLd = [
-  { '@context':'https://schema.org','@type':'WebSite', name:SITE_CONFIG.name, url:SITE_CONFIG.domain },
-  { '@context':'https://schema.org','@type':'FAQPage', mainEntity: faqs.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}})) },
+const services=[
+ {t:'指定 App 活跃用户',d:'你指定 App，我们对接里面正在活跃、与你行业对口的用户。'},
+ {t:'小程序活跃用户',d:'围绕指定小程序的活跃人群筛选，适合本地与垂直行业获客。'},
+ {t:'直播间活跃用户',d:'对接指定直播间里的活跃观众，承接有明确兴趣的人群。'},
+ {t:'网站活跃用户',d:'按指定网站的活跃访客特征筛选，整理成可跟进的客源。'},
+];
+const jsonLd=[
+ {'@context':'https://schema.org','@type':'WebSite',name:SITE_CONFIG.name,url:SITE_CONFIG.domain},
+ {'@context':'https://schema.org','@type':'Organization',name:SITE_CONFIG.name,url:SITE_CONFIG.domain},
+ {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))},
 ];
 ---
 <BaseLayout jsonLd={jsonLd}>
-  <section style="padding:48px 0 24px">
-    <h1>{SITE_CONFIG.name}</h1>
-    <p>{SITE_CONFIG.defaultDescription}</p>
-  </section>
-  <section>
-    <h2>最新实战内容</h2>
-    <ul>{articles.map(a=><li><a href={`/articles/${a.slug}/`}>{a.data.title}</a><p>{a.data.description}</p></li>)}</ul>
-  </section>
-  <section>
-    <h2>常见问题</h2>
-    {faqs.map(f=><div><h3>{f.q}</h3><p>{f.a}</p></div>)}
-  </section>
+ <section class="hero">
+  <p class="eyebrow">昭兆帕科技</p>
+  <h1>精准获客，从对口的<br/>精准客源开始</h1>
+  <p class="lead">你指定哪个 App、小程序、直播间或网站，我们对接里面正在活跃的用户，按你的行业筛选对口人群，整理成能精聊、能电话跟进的精准客源，按天交给你。不是帮你推广 App，你要的是里面的人。</p>
+  <p><a class="btn" href="#contact">填写需求咨询</a> <a class="btn ghost" href="#services">了解服务方式</a></p>
+  <ul class="points"><li>不限行业</li><li>按行业筛选</li><li>可精聊跟进</li><li>按天交付</li></ul>
+ </section>
+ <section id="services" class="block">
+  <p class="eyebrow">Services</p><h2>四种客源来源</h2>
+  <div class="grid c4">{services.map(s=><div class="card"><h3>{s.t}</h3><p class="muted">{s.d}</p></div>)}</div>
+ </section>
+ <section class="block">
+  <p class="eyebrow">Process</p><h2>合作流程</h2>
+  <div class="grid c4">
+   <div class="card"><h3>1. 说明需求</h3><p class="muted">行业、指定平台、目标人群与每天的量。</p></div>
+   <div class="card"><h3>2. 确认筛选</h3><p class="muted">确认对口人群特征与交付方式。</p></div>
+   <div class="card"><h3>3. 按天交付</h3><p class="muted">整理好的精准客源按天交给你。</p></div>
+   <div class="card"><h3>4. 精聊跟进</h3><p class="muted">你直接沟通跟进，反馈效果再调整筛选。</p></div>
+  </div>
+ </section>
+ <section class="block">
+  <div class="card feature">
+   <p class="eyebrow">专题</p><h2>精准数据，决定客源质量</h2>
+   <p>客源准不准，取决于数据是否真实、活跃、与行业对口。我们在专题文章里拆解精准数据的判断方法，帮助你在投入前先看懂质量。</p>
+   <p><a href="/articles/jingzhun-shuju/">阅读：精准数据怎么判断 →</a></p>
+  </div>
+ </section>
+ <section class="block">
+  <p class="eyebrow">Articles</p><h2>专题文章</h2>
+  <div class="grid c2">{articles.map(a=><div class="card"><h3><a href={`/articles/${a.slug}/`}>{a.data.title}</a></h3><p class="muted">{a.data.description}</p></div>)}</div>
+ </section>
+ <section class="block">
+  <p class="eyebrow">FAQ</p><h2>常见问题</h2>
+  {faqs.map(f=><div class="card faq"><h3>{f.q}</h3><p class="muted">{f.a}</p></div>)}
+ </section>
+ <ContactBox />
 </BaseLayout>
+<style>
+.hero{padding:72px 0 28px;max-width:820px}.lead{font-size:1.13rem;color:#43514d}
+.points{display:flex;gap:10px;flex-wrap:wrap;list-style:none;padding:0;margin:26px 0 0}
+.points li{background:var(--accent-soft);color:var(--slate);border-radius:999px;padding:7px 16px;font-size:.92rem;font-weight:600}
+.feature{background:var(--slate);color:#e9e4da}.feature h2{color:#fff}.feature a{color:#e8c9a8}
+.faq{margin:14px 0}
+@media(max-width:640px){.hero{padding:44px 0 16px}}
+</style>

@@ -1,16 +1,14 @@
-// 站点配置：5 个站各改一份（站名/域名/主色/导航都要不同，避免指纹雷同）
 export const SITE_CONFIG = {
-  name: '出海增长笔记',
-  domain: 'https://jingzhunkeyuan.com', // 上线前替换为真实域名
-  defaultTitle: '出海增长笔记 | 海外中文搜索营销与流量获取实战',
-  defaultDescription: '专注海外市场中文搜索流量研究、独立站架构优化与内容营销方法论，分享可落地的实战案例与数据复盘。',
-  language: 'zh-Hans',
-  locale: 'zh_CN',
-  themeColor: '#1e3a5f',
-  author: '编辑部',
+  name: '昭兆帕科技',
+  domain: 'https://jingzhunkeyuan.com',
+  defaultTitle: '精准获客与精准客源服务 | 昭兆帕科技',
+  defaultDescription: '昭兆帕科技提供精准获客服务：按行业筛选指定 App、小程序、直播间与网站内的活跃用户，整理为可精聊、可跟进的精准客源，按天交付。',
+  language: 'zh-Hans', locale: 'zh_CN', themeColor: '#243b3a', author: '昭兆帕科技',
   email: 'contact@jingzhunkeyuan.com',
   nav: [
     { label: '首页', href: '/' },
-    { label: '实战指南', href: '/articles/' },
+    { label: '服务方式', href: '/#services' },
+    { label: '专题文章', href: '/articles/' },
+    { label: '联系咨询', href: '/#contact' },
   ],
 };
