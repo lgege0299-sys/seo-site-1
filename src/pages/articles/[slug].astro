@@ -11,7 +11,7 @@ const jsonLd=[
  {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'首页',item:SITE_CONFIG.domain+'/'},{'@type':'ListItem',position:2,name:'专题文章',item:SITE_CONFIG.domain+'/articles/'},{'@type':'ListItem',position:3,name:article.data.title,item:url}]},
 ];
 ---
-<BaseLayout title={`${article.data.title} | ${SITE_CONFIG.name}`} description={article.data.description} ogType="article" jsonLd={jsonLd}>
+<BaseLayout title={`${article.data.title} | ${SITE_CONFIG.name}`} description={article.data.description} ogType="article" keywords={article.data.keywords} jsonLd={jsonLd}>
  <section class="block"><nav class="muted" aria-label="面包屑"><a href="/">首页</a> / <a href="/articles/">专题文章</a></nav>
  <article><h1>{article.data.title}</h1><p class="muted">{article.data.author} · {article.data.pubDate.toISOString().slice(0,10)}</p><Content /></article></section>
  <ContactBox />

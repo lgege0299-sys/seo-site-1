@@ -2,9 +2,10 @@
 import { SITE_CONFIG } from '../config/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-interface Props { title?: string; description?: string; keywords?: string[]; ogType?: string; jsonLd?: object | object[]; }
-const { title = SITE_CONFIG.defaultTitle, description = SITE_CONFIG.defaultDescription, keywords, ogType = 'website', jsonLd } = Astro.props;
+interface Props { title?: string; description?: string; keywords?: string[]; ogType?: string; jsonLd?: object | object[]; noindex?: boolean; }
+const { title = SITE_CONFIG.defaultTitle, description = SITE_CONFIG.defaultDescription, keywords = ['精准获客','精准客源','精准数据'], ogType = 'website', jsonLd, noindex } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/og-image.svg', Astro.site).href;
 ---
 <!doctype html>
 <html lang={SITE_CONFIG.language}>
@@ -15,6 +16,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 <meta property="og:type" content={ogType} /><meta property="og:url" content={canonical} />
 <meta property="og:title" content={title} /><meta property="og:description" content={description} />
 <meta property="og:site_name" content={SITE_CONFIG.name} /><meta property="og:locale" content={SITE_CONFIG.locale} />
+<meta property="og:image" content={ogImage} /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={ogImage} />
+<meta name="robots" content={noindex ? "noindex,follow" : "index,follow"} /><link rel="icon" type="image/svg+xml" href="/favicon.svg" /><link rel="apple-touch-icon" href="/favicon.svg" />
 <meta name="theme-color" content={SITE_CONFIG.themeColor} />
 {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 <style is:global>
