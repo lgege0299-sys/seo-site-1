@@ -3,7 +3,7 @@ import { SITE_CONFIG } from '../config/site';
 const year=new Date().getFullYear();
 ---
 <footer><div class="container inner">
-<div><strong>{SITE_CONFIG.name}</strong><p>精准获客 · 精准客源 · 精准数据 · 按天交付</p></div>
+<div><strong>{SITE_CONFIG.name}</strong><p>精准获客 · 精准客源 · 精准数据 · 按天交付</p><p>微信：{SITE_CONFIG.wechat} · Telegram：<a href={SITE_CONFIG.telegramUrl} target="_blank" rel="noopener">{SITE_CONFIG.telegram}</a></p></div>
 <nav>{SITE_CONFIG.nav.map(n=><a href={n.href}>{n.label}</a>)}<a href="/sitemap-index.xml">网站地图</a></nav>
 <p>© {year} {SITE_CONFIG.name} · jingzhunkeyuan.com</p>
 </div></footer>
@@ -11,4 +11,5 @@ const year=new Date().getFullYear();
 footer{margin-top:80px;background:linear-gradient(125deg,#0c8a46,#0aa58f);color:#eafff2;padding:46px 0 32px}
 .inner{display:grid;gap:14px}footer p{color:#cdeedd;margin:.3em 0}nav{display:flex;gap:18px;flex-wrap:wrap}
 nav a{color:#fff;text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
+footer p a{color:#fff;font-weight:700}
 </style>

@@ -5,6 +5,9 @@ export const SITE_CONFIG = {
   defaultDescription: '昭兆帕科技提供精准获客服务：按行业筛选指定 App、小程序、直播间与网站内的活跃用户，整理为可精聊、可跟进的精准客源，按天交付。',
   language: 'zh-Hans', locale: 'zh_CN', themeColor: '#0d9d4e', author: '昭兆帕科技',
   email: 'contact@jingzhunkeyuan.com',
+  wechat: 'HYLYL82',
+  telegram: '@lover708',
+  telegramUrl: 'https://t.me/lover708',
   nav: [
     { label: '首页', href: '/' },
     { label: '产品目录', href: '/products/' },
