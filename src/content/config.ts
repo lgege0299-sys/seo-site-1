@@ -8,6 +8,7 @@ const articles = defineCollection({
     updatedDate: z.coerce.date().optional(),
     keywords: z.array(z.string()).default([]),
     author: z.string().default('编辑部'),
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
   }),
 });
 export const collections = { articles };
