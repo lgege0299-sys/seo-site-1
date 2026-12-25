@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 const articles=(await getCollection('articles')).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf());
 ---
 <BaseLayout title="专题文章：精准获客、精准客源与精准数据 | 昭兆帕科技" description="围绕精准获客、精准客源与精准数据的专题文章，帮助各行业理解客源筛选、数据质量与跟进方法。">
- <section class="block"><p class="eyebrow">Articles</p><h1>专题文章</h1>
- <div class="grid c2">{articles.map(a=><div class="card"><h2><a href={`/articles/${a.slug}/`}>{a.data.title}</a></h2><p class="muted">{a.data.description}</p></div>)}</div></section>
+<section class="block"><p class="eyebrow">专题文章</p><h1>精准获客 · 精准客源 · 精准数据</h1>
+<div class="grid c3" style="margin-top:26px">{articles.map(a=><a class="card svc" href={`/articles/${a.slug}/`}><h2>{a.data.title}</h2><p class="muted">{a.data.description}</p><span class="more">阅读文章 →</span></a>)}</div></section>
 </BaseLayout>
+<style>.svc{text-decoration:none;color:var(--ink);display:block}.svc h2{font-size:1.25rem}.more{color:var(--accent2);font-weight:700}</style>
