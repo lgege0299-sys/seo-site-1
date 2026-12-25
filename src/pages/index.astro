@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+import { getCollection } from 'astro:content';
+const articles = (await getCollection('articles')).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf()).slice(0,6);
+const faqs = [
+  { q: '新站点上线后多久能被 Google 收录？', a: '绑定 GSC 并提交 sitemap-index.xml 后，结构清晰的静态站通常数天至两周内开始首批收录。' },
+  { q: '为什么优先选择静态架构？', a: '无需动态查数据库，配合边缘 CDN 实现极低 TTFB，对核心网页指标友好。' },
+];
+const jsonLd = [
+  { '@context':'https://schema.org','@type':'WebSite', name:SITE_CONFIG.name, url:SITE_CONFIG.domain },
+  { '@context':'https://schema.org','@type':'FAQPage', mainEntity: faqs.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}})) },
+];
+---
+<BaseLayout jsonLd={jsonLd}>
+  <section style="padding:48px 0 24px">
+    <h1>{SITE_CONFIG.name}</h1>
+    <p>{SITE_CONFIG.defaultDescription}</p>
+  </section>
+  <section>
+    <h2>最新实战内容</h2>
+    <ul>{articles.map(a=><li><a href={`/articles/${a.slug}/`}>{a.data.title}</a><p>{a.data.description}</p></li>)}</ul>
+  </section>
+  <section>
+    <h2>常见问题</h2>
+    {faqs.map(f=><div><h3>{f.q}</h3><p>{f.a}</p></div>)}
+  </section>
+</BaseLayout>

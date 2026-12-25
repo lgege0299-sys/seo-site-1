@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../../config/site';
+import { getCollection } from 'astro:content';
+export async function getStaticPaths(){
+  const articles = await getCollection('articles');
+  return articles.map(a=>({ params:{ slug:a.slug }, props:{ article:a } }));
+}
+const { article } = Astro.props;
+const { Content } = await article.render();
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const jsonLd = [
+  { '@context':'https://schema.org','@type':'Article', headline:article.data.title, description:article.data.description, datePublished:article.data.pubDate.toISOString(), author:{'@type':'Organization',name:article.data.author}, mainEntityOfPage:url },
+  { '@context':'https://schema.org','@type':'BreadcrumbList', itemListElement:[
+    {'@type':'ListItem',position:1,name:'首页',item:SITE_CONFIG.domain+'/'},
+    {'@type':'ListItem',position:2,name:'全部文章',item:SITE_CONFIG.domain+'/articles/'},
+    {'@type':'ListItem',position:3,name:article.data.title,item:url},
+  ]},
+];
+---
+<BaseLayout title={`${article.data.title} | ${SITE_CONFIG.name}`} description={article.data.description} ogType="article" jsonLd={jsonLd}>
+  <nav aria-label="面包屑"><a href="/">首页</a> / <a href="/articles/">全部文章</a> / {article.data.title}</nav>
+  <article>
+    <h1>{article.data.title}</h1>
+    <p style="color:var(--muted)">{article.data.author} · {article.data.pubDate.toISOString().slice(0,10)}</p>
+    <Content />
+  </article>
+</BaseLayout>

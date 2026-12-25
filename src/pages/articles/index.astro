@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+const articles = (await getCollection('articles')).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf());
+---
+<BaseLayout title="全部文章 | 出海增长笔记" description="中文 SEO 与独立站实战指南文章列表。">
+  <h1>全部文章</h1>
+  <ul>{articles.map(a=><li><a href={`/articles/${a.slug}/`}>{a.data.title}</a><p>{a.data.description}</p></li>)}</ul>
+</BaseLayout>
