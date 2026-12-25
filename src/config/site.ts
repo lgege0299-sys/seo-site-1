@@ -7,8 +7,11 @@ export const SITE_CONFIG = {
   email: 'contact@jingzhunkeyuan.com',
   nav: [
     { label: '首页', href: '/' },
-    { label: '服务方式', href: '/#services' },
-    { label: '专题文章', href: '/articles/' },
-    { label: '联系咨询', href: '/#contact' },
+    { label: '产品目录', href: '/products/' },
+    { label: '精准获客', href: '/articles/jingzhun-huoke/' },
+    { label: '精准客源', href: '/articles/jingzhun-keyuan/' },
+    { label: '精准数据', href: '/articles/jingzhun-shuju/' },
+    { label: '文章', href: '/articles/' },
+    { label: '联系我们', href: '/#contact' },
   ],
 };

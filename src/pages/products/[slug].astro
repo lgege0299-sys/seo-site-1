@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactBox from '../../components/ContactBox.astro';
+import { SITE_CONFIG } from '../../config/site';
+import { PRODUCTS } from '../../data/products';
+export function getStaticPaths(){return PRODUCTS.map(p=>({params:{slug:p.slug},props:{product:p}}));}
+const {product:p}=Astro.props;
+const url=new URL(Astro.url.pathname,Astro.site).href;
+const others=PRODUCTS.filter(x=>x.slug!==p.slug).slice(0,3);
+const jsonLd=[
+ {'@context':'https://schema.org','@type':'Service',name:p.name,description:p.description,url,provider:{'@type':'Organization',name:SITE_CONFIG.name,url:SITE_CONFIG.domain},areaServed:'CN',serviceType:'精准客源'},
+ {'@context':'https://schema.org','@type':'FAQPage',mainEntity:p.faq.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))},
+ {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'首页',item:SITE_CONFIG.domain+'/'},{'@type':'ListItem',position:2,name:'产品目录',item:SITE_CONFIG.domain+'/products/'},{'@type':'ListItem',position:3,name:p.name,item:url}]},
+];
+---
+<BaseLayout title={p.title} description={p.description} keywords={p.keywords} jsonLd={jsonLd}>
+<section class="block">
+ <nav class="muted" aria-label="面包屑"><a href="/">首页</a> / <a href="/products/">产品目录</a> / {p.name}</nav>
+ <div class="hero">
+  <div>
+   <p class="eyebrow" style="margin-top:18px">{p.icon} 产品</p>
+   <h1>{p.name}</h1>
+   <p class="lead">{p.tagline}</p>
+   <p class="cta-row"><a class="btn" href="#contact">加微信咨询</a><a class="btn ghost" href="/products/">看全部产品</a></p>
+  </div>
+  <div class="hero-img"><img src="/images/hero.svg" alt={`${p.name}精准客源服务插画`} width="640" height="640" fetchpriority="high" /></div>
+ </div>
+</section>
+
+<section class="block">
+ <h2>{p.name}是什么</h2>
+ {p.intro.map(t=><p class="muted body">{t}</p>)}
+</section>
+
+<section class="block">
+ <h2>服务特点</h2>
+ <ul class="checks">{p.features.map(f=><li>{f}</li>)}</ul>
+</section>
+
+<section class="block">
+ <h2>适合谁</h2>
+ <div class="grid c3" style="margin-top:20px">{p.suitable.map(s=><div class="card"><h3>{s}</h3></div>)}</div>
+</section>
+
+<section class="block">
+ <h2>常见问题</h2>
+ <div style="margin-top:16px">{p.faq.map(f=><details class="card faq"><summary>{f.q}</summary><p class="muted">{f.a}</p></details>)}</div>
+ <p style="margin-top:18px">延伸阅读：<a href={p.article.href}>{p.article.label}</a></p>
+</section>
+
+<section class="block">
+ <h2>其他产品</h2>
+ <div class="grid c3" style="margin-top:20px">{others.map(o=><a class="card svc" href={`/products/${o.slug}/`}><div class="svc-icon">{o.icon}</div><h3>{o.name}</h3><p class="muted">{o.tagline}</p><span class="more">查看产品 →</span></a>)}</div>
+</section>
+
+<ContactBox />
+</BaseLayout>
+<style>
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:28px 0 6px}
+.lead{font-size:1.15rem;color:var(--muted);margin:18px 0 24px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.hero-img img{border-radius:28px;box-shadow:var(--shadow);border:6px solid #fff;width:100%;object-fit:cover}
+.body{max-width:860px;font-size:1.05rem}
+.checks{list-style:none;padding:0;margin:18px 0;max-width:860px}.checks li{padding:11px 0 11px 34px;position:relative;border-bottom:1px dashed var(--border)}
+.checks li::before{content:"✓";position:absolute;left:0;top:11px;width:24px;height:24px;display:grid;place-items:center;background:var(--accent);color:#fff;border-radius:50%;font-size:.8rem;font-weight:800}
+.svc{text-decoration:none;color:var(--ink);display:block;transition:transform .2s,box-shadow .2s}
+.svc:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.svc-icon{font-size:1.9rem;margin-bottom:10px}.more{color:var(--accent2);font-weight:700}
+.faq{margin:14px 0;padding:20px 26px}.faq summary{cursor:pointer;font-weight:800;font-size:1.05rem;list-style:none}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"＋";float:right;color:var(--accent2)}
+.faq[open] summary::after{content:"－"}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+</style>
