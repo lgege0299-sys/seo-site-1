@@ -17,7 +17,7 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
 <meta property="og:title" content={title} /><meta property="og:description" content={description} />
 <meta property="og:site_name" content={SITE_CONFIG.name} /><meta property="og:locale" content={lang === 'en' ? 'en_US' : SITE_CONFIG.locale} />
 <meta property="og:image" content={ogImage} /><meta property="og:image:alt" content="昭兆帕科技 · 精准客源 精准数据 精准获客" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={ogImage} />
-<meta name="robots" content={noindex ? "noindex,follow" : "index,follow"} /><link rel="icon" type="image/svg+xml" href="/favicon.svg" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/site.webmanifest" /><link rel="dns-prefetch" href="https://t.me" />
+<meta name="robots" content={noindex ? "noindex,follow" : "index,follow"} /><link rel="icon" type="image/svg+xml" href="/favicon.svg" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/site.webmanifest" /><link rel="dns-prefetch" href="https://t.me" /><link rel="dns-prefetch" href="https://embed.tawk.to" />
 <meta name="theme-color" content={SITE_CONFIG.themeColor} />
 {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 <style is:global>
@@ -43,5 +43,32 @@ article{max-width:760px;font-size:1.05rem}article h1{font-size:clamp(2rem,5vw,3.
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
-<body><Header /><main class="container"><slot /></main><Footer /><div class="sticky-contact"><a class="wx" href="/#contact">加微信咨询</a><a class="tg" href="https://t.me/lover708" target="_blank" rel="noopener">Telegram</a></div></body>
+<body><Header /><main class="container"><slot /></main><Footer /><div class="sticky-contact"><a class="wx" href="/#contact">加微信咨询</a><a class="tg" href="https://t.me/lover708" target="_blank" rel="noopener">Telegram</a></div>
+<script is:inline>
+(function(){
+  var loaded=false;
+  function loadTawk(){
+    if(loaded)return;loaded=true;
+    window.Tawk_API=window.Tawk_API||{};
+    window.Tawk_API.customStyle={visibility:{desktop:{position:'br',xOffset:20,yOffset:20},mobile:{position:'br',xOffset:14,yOffset:92}}};
+    window.Tawk_LoadStart=new Date();
+    var s=document.createElement('script'),first=document.getElementsByTagName('script')[0];
+    s.async=true;
+    s.src='https://embed.tawk.to/6b2cb19b61df474446b03110/1kaj9biv6';
+    s.charset='UTF-8';
+    s.setAttribute('crossorigin','*');
+    first.parentNode.insertBefore(s,first);
+  }
+  function schedule(){
+    if('requestIdleCallback' in window){requestIdleCallback(loadTawk,{timeout:3500});}
+    else{setTimeout(loadTawk,2500);}
+  }
+  if(document.readyState==='complete'){schedule();}
+  else{window.addEventListener('load',schedule,{once:true});}
+  ['pointerdown','touchstart','keydown','scroll'].forEach(function(ev){
+    window.addEventListener(ev,function(){setTimeout(loadTawk,800);},{once:true,passive:true});
+  });
+})();
+</script>
+</body>
 </html>
