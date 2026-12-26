@@ -4,6 +4,7 @@ import ContactBox from '../components/ContactBox.astro';
 import ComplianceBox from '../components/ComplianceBox.astro';
 import { SITE_CONFIG } from '../config/site';
 import { getCollection } from 'astro:content';
+import { INDUSTRIES } from '../data/industries';
 const articles=(await getCollection('articles')).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf()).slice(0,3);
 const faqs=[
  {q:'精准获客和买流量有什么区别？',a:'精准获客先确定行业与目标人群，再以内容与投放触达指定平台里正在活跃的用户，筛选授权留资人群，交付的是可沟通、可跟进的精准客源，而不是泛流量或曝光。'},
@@ -23,7 +24,7 @@ const services=[
  {icon:'08',t:'400固话个人运营推广获客',d:'400企业电话开通运营，统一接入来电咨询，提高转化。',href:'/products/400-dianhua-yunying-huoke/'},
  {icon:'09',t:'百度广点通快手优化埋点',d:'投流客户自己的广告户转化埋点与增量优化。',href:'/products/baidu-guangdiantong-kuaishou-youhua-maidian/'},
 ];
-const industries=[['教育培训','/industries/jiaoyu-peixun/'],['房产','/industries/fangchan/'],['装修','/industries/zhuangxiu/'],['医美','/industries/yimei/'],['金融贷款','/industries/jinrong-daikuan/'],['本地服务','/industries/bendi-fuwu/'],['电商','/industries/dianshang/'],['招商加盟','/industries/zhaoshang-jiameng/'],['律所','#contact'],['汽车','#contact']];
+const industries=INDUSTRIES.map(i=>[i.name+'精准客源',`/industries/${i.slug}/`]);
 const jsonLd=[
  {'@context':'https://schema.org','@type':'WebSite',name:SITE_CONFIG.name,url:SITE_CONFIG.domain},
  {'@context':'https://schema.org','@type':'Organization',name:SITE_CONFIG.name,url:SITE_CONFIG.domain,sameAs:[SITE_CONFIG.telegramUrl],contactPoint:{'@type':'ContactPoint',contactType:'customer service',url:SITE_CONFIG.telegramUrl}},
@@ -79,13 +80,13 @@ const jsonLd=[
 <section class="block">
  <p class="eyebrow">适用行业</p><h2>不限行业，这些都在做</h2>
  <div class="chips">{industries.map(([n,h])=><a href={h}>{n}</a>)}</div>
- <p style="margin-top:18px"><a href="/industries/">查看全部适用行业 →</a></p>
+ <p class="link-chips"><a class="chip-link all" href="/industries/">查看全部适用行业 →</a></p>
 </section>
 
 <section class="block">
  <p class="eyebrow">专题文章</p><h2>先看懂，再投入</h2>
  <div class="grid c3" style="margin-top:24px">{articles.map(a=><a class="card svc" href={`/articles/${a.slug}/`}><h3>{a.data.title}</h3><p class="muted">{a.data.description}</p><span class="more">阅读文章 →</span></a>)}</div>
- <p style="margin-top:18px"><a href="/articles/">查看全部专题文章 →</a></p>
+ <p class="link-chips"><a class="chip-link all" href="/articles/">查看全部专题文章 →</a></p>
 </section>
 
 <section class="block">
@@ -118,11 +119,11 @@ const jsonLd=[
 .feature{background:#4353d6;color:#fff;border:3px solid #2b2b2b;border-radius:6px;padding:44px;box-shadow:10px 10px 0 #2b2b2b;max-width:920px}
 .feature h2{color:#fff}.feature p{font-weight:600}
 .eyebrow.light{background:#f2c94c;color:#2b2b2b}
-.chips{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
-.chips a{background:#fff;border:2.5px solid #2b2b2b;border-radius:0;padding:11px 24px;text-decoration:none;color:#2b2b2b;font-weight:900;box-shadow:4px 4px 0 #2b2b2b}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;max-width:1020px}
+.chips a{background:#fff;border:2.5px solid #2b2b2b;border-radius:999px;padding:9px 20px;font-size:.98rem;text-decoration:none;color:#2b2b2b;font-weight:900;box-shadow:4px 4px 0 #2b2b2b}
 .chips a:hover{background:#f2c94c;transform:translate(-2px,-2px)}
 .faq{margin:16px 0;padding:20px 26px}.faq summary{cursor:pointer;font-weight:900;font-size:1.05rem;list-style:none}
 .faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"＋";float:right;color:#e8502a;font-weight:900}
 .faq[open] summary::after{content:"－"}
-@media(max-width:640px){.hero{padding-top:44px}.feature{padding:28px 22px}.cta-row .btn{width:100%}}
+@media(max-width:640px){.chips{gap:9px}.chips a{padding:7px 14px;font-size:.92rem;box-shadow:3px 3px 0 #2b2b2b}.hero{padding-top:44px}.feature{padding:28px 22px}.cta-row .btn{width:100%}}
 </style>
