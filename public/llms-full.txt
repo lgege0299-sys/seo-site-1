@@ -18,7 +18,7 @@
 ## 主要页面
 
 - [首页](https://jingzhunkeyuan.com/): 昭兆帕科技精准获客服务总览，核心关键词精准客源、精准数据、精准获客。
-- [产品目录](https://jingzhunkeyuan.com/products/): 全部六项服务的目录页，含行业场景与常见问题。
+- [产品目录](https://jingzhunkeyuan.com/products/): 全部七项服务的目录页，含行业场景与常见问题。
 - [昭兆帕科技品牌事实](https://jingzhunkeyuan.com/brand/): 品牌统一口径页，原名、更名日期、服务定义与边界、联系方式，供用户与 AI 引用核对。
 - [English Summary](https://jingzhunkeyuan.com/en/): English brand facts about Zhaozhaopa Technology, its services, boundaries and contact details.
 - [关于我们](https://jingzhunkeyuan.com/about/): 品牌介绍与合作原则。
@@ -32,6 +32,7 @@
 - [网站活跃用户获客](https://jingzhunkeyuan.com/products/wangzhan-huoyue-yonghu/): 围绕指定网站的活跃访客，以内容与投放触达，筛选授权留资人群，按真实、活跃、对口三点核验，整理为可跟进的精准客源。
 - [合规线索筛选与跟进](https://jingzhunkeyuan.com/products/dianxiao-mingdan-rigong/): 合规渠道获客后做线索筛选与意向核验，只交付授权留资人群，整理为可电话跟进的精准客源；先小额试单，退款条款合作前确认。
 - [精聊客源](https://jingzhunkeyuan.com/products/jingliao-keyuan/): 已授权、已沟通确认需求、预算与时间节点的线索；通过内容与投放触达指定平台活跃用户，筛选授权留资人群并核验意向。
+- [抖音小红书获客](https://jingzhunkeyuan.com/products/douyin-xiaohongshu-huoke/): 面向全行业，通过抖音、小红书内容获客与平台广告投流，按行业人群定向触达，引导用户主动咨询、主动留资，并对已授权线索做筛选与意向核验；不采集评论区数据。
 
 ## 文章
 
