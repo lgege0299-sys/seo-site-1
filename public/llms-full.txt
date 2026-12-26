@@ -23,7 +23,7 @@
 - [English Summary](https://jingzhunkeyuan.com/en/): English brand facts about Zhaozhaopa Technology, its services, boundaries and contact details.
 - [关于我们](https://jingzhunkeyuan.com/about/): 品牌介绍与合作原则。
 - [专题文章](https://jingzhunkeyuan.com/articles/): 精准获客、精准客源、精准数据与各行业获客的专题文章列表。
-- [适用行业](https://jingzhunkeyuan.com/industries/): 教育培训、房产、装修、医美、金融贷款、本地服务、电商、招商加盟等行业精准客源目录，不限行业。
+- [适用行业](https://jingzhunkeyuan.com/industries/): 教育培训、房产、装修、医美、金融贷款、本地服务、电商、招商加盟、律所案源等行业精准客源目录，不限行业。
 
 ## 产品与服务
 
@@ -47,6 +47,7 @@
 - [本地服务精准客源](https://jingzhunkeyuan.com/industries/bendi-fuwu/): 按本地服务行业维度筛选主动咨询、授权留资人群，意向核验后交付精准客源。
 - [电商精准客源](https://jingzhunkeyuan.com/industries/dianshang/): 按电商行业维度筛选主动咨询、授权留资人群，意向核验后交付精准客源。
 - [招商加盟精准客源](https://jingzhunkeyuan.com/industries/zhaoshang-jiameng/): 按招商加盟行业维度筛选主动咨询、授权留资人群，意向核验后交付精准客源。
+- [律所案源](https://jingzhunkeyuan.com/industries/lvsuo-anyuan/): 提供刑事、民事、婚姻等律所案源，主动咨询、授权留资、意向核验，不承诺案件结果。
 
 ## 文章
 
