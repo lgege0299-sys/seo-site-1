@@ -1,15 +1,18 @@
 ---
 import { SITE_CONFIG } from '../config/site';
+import { PRODUCTS } from '../data/products';
 const year=new Date().getFullYear();
 ---
 <footer><div class="container inner">
 <div><strong>{SITE_CONFIG.name}</strong><p>合规精准获客 · 精准客源 · 精准数据 · 用户授权 · 意向核验</p><p>微信：{SITE_CONFIG.wechat} · Telegram：<a href={SITE_CONFIG.telegramUrl} target="_blank" rel="noopener">{SITE_CONFIG.telegram}</a></p></div>
-<nav>{SITE_CONFIG.nav.map(n=><a href={n.href}>{n.label}</a>)}<a href="/brand/">品牌事实</a><a href="/sitemap-index.xml">网站地图</a></nav>
+<nav>{SITE_CONFIG.nav.map(n=><a href={n.href}>{n.label}</a>)}<a href="/brand/">品牌事实</a><a href="/en/">English</a><a href="/sitemap-index.xml">网站地图</a></nav>
+<nav class="products">{PRODUCTS.map(p=><a href={`/products/${p.slug}/`}>{p.name}</a>)}</nav>
 <p>© {year} {SITE_CONFIG.name} · jingzhunkeyuan.com</p>
 </div></footer>
 <style>
 footer{margin-top:90px;background:#2b2b2b;color:#faf8f2;padding:50px 0 34px;border-top:6px solid #e8502a}
 .inner{display:grid;gap:14px}footer strong{font-size:1.6rem;font-weight:900}footer p{color:#e9e5d9;margin:.3em 0}nav{display:flex;gap:18px;flex-wrap:wrap}
 nav a{color:#fff;text-decoration:none;font-weight:800}nav a:hover{color:#f2c94c;text-decoration:underline}
+nav.products a{font-weight:600;font-size:.92rem;color:#e9e5d9}
 footer p a{color:#f2c94c;font-weight:900}
 </style>
