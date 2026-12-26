@@ -3,7 +3,7 @@ import { SITE_CONFIG } from '../config/site';
 const year=new Date().getFullYear();
 ---
 <footer><div class="container inner">
-<div><strong>{SITE_CONFIG.name}</strong><p>精准获客 · 精准客源 · 精准数据 · 按天交付</p><p>微信：{SITE_CONFIG.wechat} · Telegram：<a href={SITE_CONFIG.telegramUrl} target="_blank" rel="noopener">{SITE_CONFIG.telegram}</a></p></div>
+<div><strong>{SITE_CONFIG.name}</strong><p>合规精准获客 · 精准客源 · 精准数据 · 用户授权 · 意向核验</p><p>微信：{SITE_CONFIG.wechat} · Telegram：<a href={SITE_CONFIG.telegramUrl} target="_blank" rel="noopener">{SITE_CONFIG.telegram}</a></p></div>
 <nav>{SITE_CONFIG.nav.map(n=><a href={n.href}>{n.label}</a>)}<a href="/brand/">品牌事实</a><a href="/sitemap-index.xml">网站地图</a></nav>
 <p>© {year} {SITE_CONFIG.name} · jingzhunkeyuan.com</p>
 </div></footer>

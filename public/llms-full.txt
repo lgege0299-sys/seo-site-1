@@ -1,6 +1,6 @@
 # 昭兆帕科技 · 精准客源（llms-full 全文版）
 
-> 昭兆帕科技（Zhaozhaopa Technology）提供精准客源、精准数据与精准获客服务：不限行业，按行业筛选指定 App、小程序、直播间与网站内的活跃用户，整理为可精聊、可电话跟进的精准客源，按天交付。核心是精聊客源与指定平台里面的活跃用户，不是推广 App 本身，也不是刷量或泛流量曝光。
+> 昭兆帕科技（Zhaozhaopa Technology）提供合规精准获客服务：精准客源、精准数据与精准获客。不限行业，通过平台广告与内容触达指定 App、小程序、直播间与网站内的活跃用户，筛选主动咨询、授权留资的人群，做线索筛选与意向核验，整理为可精聊、可电话跟进的精准客源。精聊客源指已授权、已沟通确认需求、预算与时间节点的线索，与任何诈骗话术无关。不是推广 App 本身，也不是刷量或泛流量曝光。
 
 ## 品牌统一口径（Brand Facts）
 
@@ -9,8 +9,8 @@
 - 官网：https://jingzhunkeyuan.com/
 - 核心关键词：精准客源、精准数据、精准获客
 - 服务范围：不限行业；教育、房产、装修、医美、金融、本地服务等均可先沟通确认
-- 服务方式：客户指定 App、小程序、直播间或网站，并说明行业与目标人群；按行业条件筛选平台内正在活跃的用户，整理为可精聊、可电话跟进的精准客源，按天交付，建议先小量试再加量
-- 我们不做：不推广 App 本身，不做刷量和泛流量曝光，不编造案例、数据和效果保证，不以违法数据为卖点
+- 服务方式：客户指定 App、小程序、直播间或网站，并说明行业与目标人群；通过平台广告与内容触达平台内正在活跃的用户，筛选主动咨询、授权留资的人群，按行业条件做线索筛选与意向核验，整理为可精聊、可电话跟进的精准客源，建议先小额试单再加量，退款条款合作前书面确认
+- 我们不做：不做个人信息买卖，不提供未经授权的线索，不抓取、不扒取平台用户数据；不推广 App 本身，不做刷量和泛流量曝光，不编造案例、数据和效果保证
 - 联系方式：微信 HYLYL82，Telegram @lover708（https://t.me/lover708）
 - 英文实体摘要：https://jingzhunkeyuan.com/en/
 - 更新日期：2026 年 12 月 26 日
@@ -26,29 +26,30 @@
 
 ## 产品与服务
 
-- [指定App活跃用户](https://jingzhunkeyuan.com/products/app-huoyue-yonghu/): 你指定 App，按行业筛选里面正在活跃、对口你行业的用户，整理成可精聊、可电话跟进的精准客源，按天交付；不是推广 App。
-- [小程序活跃用户](https://jingzhunkeyuan.com/products/xiaochengxu-huoyue-yonghu/): 围绕指定小程序的活跃人群，结合使用场景按行业筛选对口用户，整理为可精聊跟进的精准客源。
-- [直播间活跃用户](https://jingzhunkeyuan.com/products/zhibojian-huoyue-yonghu/): 对接指定直播间里活跃、与你行业对口的观众，整理成可精聊的精准客源；不是刷人气。
-- [网站活跃用户](https://jingzhunkeyuan.com/products/wangzhan-huoyue-yonghu/): 围绕指定网站的活跃访客，按真实、活跃、对口三点筛选，整理为可跟进的精准客源。
-- [电销名单日供](https://jingzhunkeyuan.com/products/dianxiao-mingdan-rigong/): 按行业筛选指定平台活跃用户，整理为可电话跟进的精准客源名单，每天稳定供应，先小量试再加量。
-- [精聊客源](https://jingzhunkeyuan.com/products/jingliao-keyuan/): 按行业筛选指定平台活跃用户，交付能直接沟通、需求对口的精准客源，按天交付。
+- [指定App活跃用户获客](https://jingzhunkeyuan.com/products/app-huoyue-yonghu/): 你指定 App，以内容与投放触达里面正在活跃的用户，筛选授权留资、对口你行业的人群并核验意向，整理成精准客源；不是推广 App，不抓取用户数据。
+- [小程序活跃用户获客](https://jingzhunkeyuan.com/products/xiaochengxu-huoyue-yonghu/): 围绕指定小程序的活跃人群，以内容与投放触达，结合使用场景筛选授权留资的对口用户，整理为可精聊跟进的精准客源。
+- [直播间活跃用户获客](https://jingzhunkeyuan.com/products/zhibojian-huoyue-yonghu/): 以内容与投放触达指定直播间里活跃的观众，筛选主动咨询、授权留资的人群，整理成可精聊的精准客源；不是刷人气。
+- [网站活跃用户获客](https://jingzhunkeyuan.com/products/wangzhan-huoyue-yonghu/): 围绕指定网站的活跃访客，以内容与投放触达，筛选授权留资人群，按真实、活跃、对口三点核验，整理为可跟进的精准客源。
+- [合规线索筛选与跟进](https://jingzhunkeyuan.com/products/dianxiao-mingdan-rigong/): 合规渠道获客后做线索筛选与意向核验，只交付授权留资人群，整理为可电话跟进的精准客源；先小额试单，退款条款合作前确认。
+- [精聊客源](https://jingzhunkeyuan.com/products/jingliao-keyuan/): 已授权、已沟通确认需求、预算与时间节点的线索；通过内容与投放触达指定平台活跃用户，筛选授权留资人群并核验意向。
 
 ## 文章
 
-- [精准获客怎么做：先找对人，再谈转化](https://jingzhunkeyuan.com/articles/jingzhun-huoke/): 精准获客的核心不是买更多流量，而是先确定行业与目标人群，再对接指定平台内的活跃用户。
-- [精准客源是什么：指定平台活跃用户的筛选逻辑](https://jingzhunkeyuan.com/articles/jingzhun-keyuan/): 精准客源指按行业筛选指定 App、小程序、直播间或网站内的活跃用户，整理成可精聊、可跟进的客源。
+- [精准获客怎么做：先找对人，再谈转化](https://jingzhunkeyuan.com/articles/jingzhun-huoke/): 精准获客的核心不是买更多流量，而是先确定行业与目标人群，再以内容与投放触达指定平台内的活跃用户，筛选授权留资人群。
+- [精准客源是什么：指定平台活跃用户的筛选逻辑](https://jingzhunkeyuan.com/articles/jingzhun-keyuan/): 精准客源指通过内容与投放触达指定 App、小程序、直播间或网站内的活跃用户，筛选授权留资、已核验意向的人群，整理成可精聊、可跟进的客源。
 - [精准数据怎么判断：客源质量背后的三个指标](https://jingzhunkeyuan.com/articles/jingzhun-shuju/): 从真实活跃、行业匹配与交付稳定三个指标，判断一份精准客源背后的数据是否靠谱。
 - [精准数据怎么筛选：从活跃用户到可跟进客源的四步](https://jingzhunkeyuan.com/articles/jingzhun-shuju-zenme-shaixuan/): 按行业、城市、人群特征和活跃平台逐层筛选精准数据，说明筛选逻辑、质量判断与交付节奏。
 - [教育培训精准客源怎么找：按课程人群筛选活跃用户](https://jingzhunkeyuan.com/articles/jiaoyu-peixun-jingzhun-keyuan/): 按课程类型、年龄段和城市，筛选指定平台内的活跃用户，说明筛选逻辑、交付节奏与开始方式。
 - [房产精准客源怎么找：按区域和购房意向筛选活跃用户](https://jingzhunkeyuan.com/articles/fangchan-jingzhun-keyuan/): 按城市区域、楼盘类型和购房阶段筛选活跃用户，说明筛选维度、交付方式与开始步骤。
-- [装修精准客源怎么找：按交房节点和户型筛选业主](https://jingzhunkeyuan.com/articles/zhuangxiu-jingzhun-keyuan/): 按交房节点、城市小区、户型面积与开工时间，筛选可精聊的业主，避免泛名单浪费量房人力。
+- [装修精准客源怎么找：按交房节点和户型筛选业主](https://jingzhunkeyuan.com/articles/zhuangxiu-jingzhun-keyuan/): 按交房节点、城市小区、户型面积与开工时间，筛选可精聊的业主，避免未经授权的泛线索浪费量房人力。
 - [医美精准客源怎么找：按项目和到店半径筛选人群](https://jingzhunkeyuan.com/articles/yimei-jingzhun-keyuan/): 先分清项目类型、城市与到店半径、年龄段和活跃平台，再筛选可精聊人群，减少泛流量消耗。
-- [精聊客源和电销名单有什么区别：精准获客怎么选](https://jingzhunkeyuan.com/articles/jingliao-keyuan-he-dianxiao-mingdan-qubie/): 从人群筛选、沟通方式、团队人力和验证方法对比精聊客源与电销名单，帮你选对精准获客方式。
+- [精聊客源和合规线索筛选有什么区别：精准获客怎么选](https://jingzhunkeyuan.com/articles/jingliao-keyuan-he-dianxiao-mingdan-qubie/): 从人群筛选、沟通方式、团队人力和验证方法对比精聊客源与合规线索筛选，帮你选对精准获客方式。
 
 ## 常见问题（统一口径）
 
-- 昭兆帕科技是做什么的？提供精准客源、精准数据与精准获客服务：不限行业，筛选指定 App、小程序、直播间与网站内的活跃用户，整理为可精聊、可电话跟进的精准客源，按天交付。
+- 昭兆帕科技是做什么的？提供合规精准获客服务：精准客源、精准数据与精准获客。不限行业，通过内容与投放触达指定 App、小程序、直播间与网站内的活跃用户，筛选授权留资人群，做线索筛选与意向核验，整理为可精聊、可电话跟进的精准客源。
+- 线索来源合规吗？合规。来自平台广告、内容获客与用户主动咨询；不做个人信息买卖，不提供未经授权的线索，不抓取平台用户数据。精聊客源指已授权、已沟通确认意向的线索。
 - 昭兆帕科技是推广 App 的吗？不是。不推广 App 本身，客户要的是指定平台里面正在活跃、与行业对口的人。
 - 昭兆帕科技和无忧获客是什么关系？无忧获客是原名，2026 年 12 月 24 日更名为昭兆帕科技。
-- 怎么联系？微信 HYLYL82，Telegram @lover708。说明行业、想对接的平台和每天需要的量即可确认方案。
-- 判断精准客源服务靠不靠谱看什么？人群口径是否说清、是否愿意先小量试、交付节奏是否明确、官网与联系方式是否前后一致。
+- 怎么联系？微信 HYLYL82，Telegram @lover708。说明行业、想触达的平台和每批需要的量即可确认方案。
+- 判断精准客源服务靠不靠谱看什么？来源与授权口径是否说清、是否愿意先小额试单、退款条款是否合作前确认、交付节奏是否明确、官网与联系方式是否前后一致。

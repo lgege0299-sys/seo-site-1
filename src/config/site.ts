@@ -2,7 +2,7 @@ export const SITE_CONFIG = {
   name: '昭兆帕科技',
   domain: 'https://jingzhunkeyuan.com',
   defaultTitle: '精准客源·精准数据·精准获客 | 昭兆帕科技',
-  defaultDescription: '昭兆帕科技提供精准获客服务：按行业筛选指定 App、小程序、直播间与网站内的活跃用户，以精准数据筛选，整理为可精聊、可跟进的精准客源，按天交付。',
+  defaultDescription: '昭兆帕科技提供合规精准获客服务：通过平台广告与内容触达指定 App、小程序、直播间与网站内的活跃用户，筛选主动咨询、授权留资的人群，以精准数据做线索筛选与意向核验，整理为可跟进的精准客源。不做个人信息买卖。',
   language: 'zh-Hans', locale: 'zh_CN', themeColor: '#faf8f2', author: '昭兆帕科技',
   email: 'contact@jingzhunkeyuan.com',
   wechat: 'HYLYL82',

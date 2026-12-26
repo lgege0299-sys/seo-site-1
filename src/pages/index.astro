@@ -1,20 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactBox from '../components/ContactBox.astro';
+import ComplianceBox from '../components/ComplianceBox.astro';
 import { SITE_CONFIG } from '../config/site';
 import { getCollection } from 'astro:content';
 const articles=(await getCollection('articles')).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf()).slice(0,3);
 const faqs=[
- {q:'精准获客和买流量有什么区别？',a:'精准获客先确定行业与目标人群，再对接指定平台里正在活跃的用户，交付的是可沟通、可跟进的精准客源，而不是泛流量或曝光。'},
+ {q:'精准获客和买流量有什么区别？',a:'精准获客先确定行业与目标人群，再以内容与投放触达指定平台里正在活跃的用户，筛选授权留资人群，交付的是可沟通、可跟进的精准客源，而不是泛流量或曝光。'},
  {q:'你们是帮我推广 App 吗？',a:'不是。你指定哪个 App、小程序、直播间或网站，我们对接的是里面正在活跃的用户，按你的行业筛选对口人群。'},
  {q:'不限行业吗？',a:'不限行业。教育、房产、装修、金融、医美、本地服务等都可以先说明目标人群，我们再确认筛选方式与交付节奏。'},
- {q:'怎么交付？',a:'确认行业、平台与每天需要的量后，按天整理交付，你可以直接精聊或电话跟进。'},
+ {q:'怎么交付？',a:'确认行业、平台与每批需要的量后，按节奏整理交付已授权、已确认意向的线索，你可以直接精聊或电话跟进。'},
+ {q:'你们的线索来源合规吗？',a:'合规。我们通过平台广告与内容触达活跃用户，筛选主动咨询、授权留资的人群；不做个人信息买卖，不提供未经授权的线索，不抓取平台用户数据。'},
 ];
 const services=[
  {icon:'01',t:'精准获客',d:'先定行业和目标人群，再找对口的活跃用户，不撒网买泛流量。',href:'/articles/jingzhun-huoke/'},
- {icon:'02',t:'精准客源',d:'按行业筛选、能精聊能电话跟进的客源，按天交付。',href:'/articles/jingzhun-keyuan/'},
+ {icon:'02',t:'精准客源',d:'按行业筛选、能精聊能电话跟进的客源，按节奏交付。',href:'/articles/jingzhun-keyuan/'},
  {icon:'03',t:'精准数据',d:'数据真实、活跃、与行业对口，决定客源质量。',href:'/articles/jingzhun-shuju/'},
- {icon:'04',t:'指定 App 活跃用户',d:'你指定 App，我们对接里面正在活跃、与你行业对口的用户。',href:'/products/app-huoyue-yonghu/'},
+ {icon:'04',t:'指定 App 活跃用户获客',d:'你指定 App，我们以内容与投放触达里面活跃的用户，筛选授权留资人群。',href:'/products/app-huoyue-yonghu/'},
  {icon:'05',t:'小程序 · 直播间 · 网站',d:'围绕指定小程序、直播间、网站的活跃人群筛选。',href:'/products/'},
  {icon:'06',t:'精聊客源',d:'能直接沟通的客源，聊得起来才算数。',href:'/products/jingliao-keyuan/'},
 ];
@@ -27,12 +29,12 @@ const jsonLd=[
 ---
 <BaseLayout jsonLd={jsonLd}>
 <section class="hero">
- <p class="eyebrow">昭兆帕科技 · 精准客源服务</p>
+ <p class="eyebrow">昭兆帕科技 · 合规精准获客服务</p>
  <h1>精准获客<br/>从对口的<span class="grad">精准客源</span>开始</h1>
- <p class="lead">你指定哪个 App、小程序、直播间或网站，我们对接里面正在活跃的用户，按你的行业筛选对口人群，整理成能精聊、能电话跟进的精准客源，按天交给你。不是帮你推广 App，你要的是里面的人。</p>
+ <p class="lead">你指定哪个 App、小程序、直播间或网站，我们通过平台广告与内容触达里面正在活跃的用户，筛选主动咨询、授权留资的人群，按你的行业做精准数据筛选与意向核验，整理成能精聊、能电话跟进的精准客源。不是帮你推广 App，你要的是里面对口的人。</p>
  <p class="cta-row"><a class="btn" href="#contact">加微信要客源</a><a class="btn ghost" href="/products/">看产品目录</a></p>
- <ul class="points"><li>不限行业</li><li>按行业筛选</li><li>可精聊跟进</li><li>按天交付</li></ul>
- <div class="marquee" aria-hidden="true"><span>精准客源 ✦ 精准数据 ✦ 精准获客 ✦ 精聊客源 ✦ 按天交付 ✦&nbsp;</span><span>精准客源 ✦ 精准数据 ✦ 精准获客 ✦ 精聊客源 ✦ 按天交付 ✦&nbsp;</span></div>
+ <ul class="points"><li>不限行业</li><li>按行业筛选</li><li>可精聊跟进</li><li>用户授权 · 意向核验</li></ul>
+ <div class="marquee" aria-hidden="true"><span>精准客源 ✦ 精准数据 ✦ 精准获客 ✦ 精聊客源 ✦ 合规获客 ✦ 用户授权 ✦&nbsp;</span><span>精准客源 ✦ 精准数据 ✦ 精准获客 ✦ 精聊客源 ✦ 合规获客 ✦ 用户授权 ✦&nbsp;</span></div>
 </section>
 
 <section id="services" class="block">
@@ -42,12 +44,12 @@ const jsonLd=[
 
 <section class="block">
  <div>
-  <p class="eyebrow">为什么选我们</p><h2>先聊清楚需求，再按天交付</h2>
+  <p class="eyebrow">为什么选我们</p><h2>先聊清楚需求，再合规获客</h2>
   <ul class="checks">
    <li><b>不限行业</b>：教育、房产、装修、金融、医美、本地服务都能做</li>
-   <li><b>指定平台</b>：你指定 App、小程序、直播间或网站，我们对接里面的人</li>
-   <li><b>精聊客源</b>：交付能直接沟通的人，不是冷冰冰的名单</li>
-   <li><b>按天交付</b>：先小量试，效果对了再加量</li>
+   <li><b>指定平台</b>：你指定 App、小程序、直播间或网站，我们以内容与投放触达里面的人</li>
+   <li><b>精聊客源</b>：已授权、已沟通确认意向的线索，能直接聊需求</li>
+   <li><b>合规边界</b>：不做个人信息买卖，不提供未经授权的线索</li>
   </ul>
   <p><a class="btn" href="#contact">聊聊我的需求</a></p>
  </div>
@@ -56,9 +58,9 @@ const jsonLd=[
 <section class="block">
  <p class="eyebrow">合作流程</p><h2>四步开始获客</h2>
  <div class="grid c4" style="margin-top:24px">
-  <div class="card step"><span>1</span><h3>说明需求</h3><p class="muted">行业、指定平台、目标人群与每天的量。</p></div>
+  <div class="card step"><span>1</span><h3>说明需求</h3><p class="muted">行业、指定平台、目标人群与每批的量。</p></div>
   <div class="card step"><span>2</span><h3>确认筛选</h3><p class="muted">确认对口人群特征与交付方式。</p></div>
-  <div class="card step"><span>3</span><h3>按天交付</h3><p class="muted">整理好的精准客源按天交给你。</p></div>
+  <div class="card step"><span>3</span><h3>意向核验</h3><p class="muted">筛选主动咨询、授权留资的人群，核验需求与意向。</p></div>
   <div class="card step"><span>4</span><h3>精聊跟进</h3><p class="muted">你直接沟通跟进，反馈效果再调整筛选。</p></div>
  </div>
 </section>
@@ -87,6 +89,7 @@ const jsonLd=[
  <div style="margin-top:20px">{faqs.map(f=><details class="card faq"><summary>{f.q}</summary><p class="muted">{f.a}</p></details>)}</div>
 </section>
 
+<ComplianceBox />
 <ContactBox />
 </BaseLayout>
 <style>

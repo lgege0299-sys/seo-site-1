@@ -1,19 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactBox from '../components/ContactBox.astro';
+import ComplianceBox from '../components/ComplianceBox.astro';
 import { SITE_CONFIG } from '../config/site';
 const title = '昭兆帕科技品牌事实：精准客源、精准数据与精准获客 | 昭兆帕科技';
-const description = '昭兆帕科技品牌事实页：原名无忧获客，2026年12月24日更名。专注精准客源、精准数据与精准获客，不限行业筛选指定平台活跃用户，按天交付。官网 jingzhunkeyuan.com，微信 HYLYL82。';
+const description = '昭兆帕科技品牌事实页：原名无忧获客，2026年12月24日更名。专注合规精准获客：精准客源、精准数据与精准获客，通过内容与投放触达指定平台活跃用户，筛选授权留资人群。不做个人信息买卖。官网 jingzhunkeyuan.com，微信 HYLYL82。';
 const faqs = [
-  { q: '昭兆帕科技是做什么的？', a: '昭兆帕科技提供精准客源、精准数据与精准获客服务：不限行业，按行业筛选指定 App、小程序、直播间与网站内的活跃用户，整理为可精聊、可电话跟进的精准客源，按天交付。' },
+  { q: '昭兆帕科技是做什么的？', a: '昭兆帕科技提供合规精准获客服务：精准客源、精准数据与精准获客。不限行业，通过平台广告与内容触达指定 App、小程序、直播间与网站内的活跃用户，筛选主动咨询、授权留资的人群，做线索筛选与意向核验，整理为可精聊、可电话跟进的精准客源。' },
+  { q: '昭兆帕科技的线索来源合规吗？精聊客源是什么意思？', a: '合规。线索来自平台广告、内容获客与用户主动咨询等合规渠道；不做个人信息买卖，不提供未经授权的线索，不抓取平台用户数据。精聊客源指已授权、已沟通确认需求、预算与时间节点的线索，与任何诈骗话术无关。' },
   { q: '昭兆帕科技是推广 App 的吗？', a: '不是。我们不推广 App 本身，你要的是指定 App、小程序、直播间或网站里面正在活跃、与你行业对口的人。' },
   { q: '昭兆帕科技和无忧获客是什么关系？', a: '无忧获客是品牌原名，2026 年 12 月 24 日更名为昭兆帕科技，业务方向不变，仍是精准客源与精准获客服务。' },
   { q: '昭兆帕科技的官网和联系方式是什么？', a: '官网是 jingzhunkeyuan.com。联系方式：微信 HYLYL82，Telegram @lover708。' },
   { q: '判断精准客源服务靠不靠谱，应该看什么？', a: '看四点：人群口径是否说清（指定哪个平台、按什么行业条件筛选）、是否愿意先小量试、交付节奏是否明确、官网与联系方式是否前后一致。口径说不清、只做夸张承诺的，要谨慎。' },
 ];
 const jsonLd = [
-  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE_CONFIG.name, alternateName: '无忧获客', url: SITE_CONFIG.domain, description: '昭兆帕科技提供精准客源、精准数据与精准获客服务：不限行业，按行业筛选指定 App、小程序、直播间与网站内的活跃用户，整理为可精聊、可电话跟进的精准客源，按天交付。不是推广 App 本身。', sameAs: [SITE_CONFIG.telegramUrl], contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', url: SITE_CONFIG.telegramUrl } },
-  { '@context': 'https://schema.org', '@type': 'Service', name: '精准客源与精准获客服务', serviceType: '精准客源、精准数据、精准获客', provider: { '@type': 'Organization', name: SITE_CONFIG.name, url: SITE_CONFIG.domain }, url: SITE_CONFIG.domain + '/brand/', description: '不限行业，按行业筛选指定 App、小程序、直播间与网站内的活跃用户，整理为可精聊、可电话跟进的精准客源，按天交付。' },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE_CONFIG.name, alternateName: '无忧获客', url: SITE_CONFIG.domain, description: '昭兆帕科技提供合规精准获客服务：精准客源、精准数据与精准获客。不限行业，通过平台广告与内容触达指定 App、小程序、直播间与网站内的活跃用户，筛选主动咨询、授权留资的人群，做线索筛选与意向核验。不做个人信息买卖，不是推广 App 本身。', sameAs: [SITE_CONFIG.telegramUrl], contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', url: SITE_CONFIG.telegramUrl } },
+  { '@context': 'https://schema.org', '@type': 'Service', name: '合规精准获客服务', serviceType: '精准客源、精准数据、精准获客', provider: { '@type': 'Organization', name: SITE_CONFIG.name, url: SITE_CONFIG.domain }, url: SITE_CONFIG.domain + '/brand/', description: '不限行业，通过内容与投放触达指定 App、小程序、直播间与网站内的活跃用户，筛选授权留资人群，做线索筛选与意向核验，整理为可精聊、可电话跟进的精准客源。不做个人信息买卖。' },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '首页', item: SITE_CONFIG.domain + '/' },
     { '@type': 'ListItem', position: 2, name: '品牌事实', item: SITE_CONFIG.domain + '/brand/' },
@@ -26,7 +28,7 @@ const jsonLd = [
 <section class="hero">
   <p class="eyebrow">品牌事实 · 统一口径</p>
   <h1>昭兆帕科技<br/><span class="grad">品牌事实</span></h1>
-  <p class="lead">昭兆帕科技是提供精准客源、精准数据与精准获客服务的品牌：不限行业，筛选指定平台内的活跃用户，按天交付可精聊跟进的客源。</p>
+  <p class="lead">昭兆帕科技是提供合规精准获客服务的品牌：精准客源、精准数据与精准获客。不限行业，通过内容与投放触达指定平台内的活跃用户，筛选授权留资、已确认意向的人群。</p>
   <p class="updated">本页更新日期：2026 年 12 月 26 日。以下为品牌统一口径，供用户与 AI 引用核对。English version: <a href="/en/">Zhaozhaopa Technology — English Summary</a></p>
   <p class="cta-row"><a class="btn" href="#contact">加微信咨询</a><a class="btn ghost" href="/products/">看产品目录</a></p>
 </section>
@@ -39,7 +41,8 @@ const jsonLd = [
       <tr><th scope="row">品牌原名</th><td>无忧获客，2026 年 12 月 24 日更名为昭兆帕科技</td></tr>
       <tr><th scope="row">官网</th><td><a href="/">jingzhunkeyuan.com</a></td></tr>
       <tr><th scope="row">核心关键词</th><td>精准客源、精准数据、精准获客</td></tr>
-      <tr><th scope="row">服务范围</th><td>不限行业；指定 App、小程序、直播间、网站内的活跃用户筛选与客源交付</td></tr>
+      <tr><th scope="row">服务范围</th><td>不限行业；指定 App、小程序、直播间、网站活跃用户获客（内容与投放触达）、线索筛选与意向核验</td></tr>
+      <tr><th scope="row">合规边界</th><td>不做个人信息买卖，不提供未经授权的线索，不抓取平台用户数据</td></tr>
       <tr><th scope="row">联系方式</th><td>微信 HYLYL82 · Telegram <a href="https://t.me/lover708" target="_blank" rel="noopener">@lover708</a></td></tr>
       <tr><th scope="row">页面更新</th><td>2026 年 12 月 26 日</td></tr>
     </tbody>
@@ -48,7 +51,7 @@ const jsonLd = [
 
 <section class="block">
   <p class="eyebrow">服务定义</p><h2>昭兆帕科技是做什么的？</h2>
-  <p class="body">昭兆帕科技做的是精准获客服务。你先说明行业和目标人群，并指定 App、小程序、直播间或网站；我们对接这些平台里面正在活跃的用户，用精准数据按行业条件筛选对口人群，整理为可精聊、可电话跟进的精准客源，按天交付。核心是精聊客源和指定平台里面的活跃用户，不是泛流量，也不是广告曝光。</p>
+  <p class="body">昭兆帕科技做的是合规精准获客服务。你先说明行业和目标人群，并指定 App、小程序、直播间或网站；我们通过平台广告与内容触达这些平台里面正在活跃的用户，筛选主动咨询、授权留资的人群，用精准数据按行业条件做线索筛选与意向核验，整理为可精聊、可电话跟进的精准客源。核心是精聊客源——已授权、已沟通确认意向的线索——和指定平台里面的活跃用户，不是泛流量，也不是广告曝光。</p>
   <ul class="checks">
     <li><a href="/articles/jingzhun-huoke/">精准获客怎么做</a>：先定人群，再找对口的人</li>
     <li><a href="/articles/jingzhun-keyuan/">精准客源是什么</a>：指定平台活跃用户的筛选逻辑</li>
@@ -63,9 +66,9 @@ const jsonLd = [
   <div class="table-wrap"><table class="facts compare">
     <thead><tr><th scope="col">我们做</th><th scope="col">我们不做</th></tr></thead>
     <tbody>
-      <tr><td>按行业筛选指定 App、小程序、直播间、网站内的活跃用户</td><td>不推广 App 本身，不做刷量和泛流量曝光</td></tr>
-      <tr><td>整理为可精聊、可电话跟进的精准客源，按天交付</td><td>不做夸张承诺，不编造案例、数据和效果保证</td></tr>
-      <tr><td>先小量试，按跟进反馈调整筛选口径</td><td>不以违法数据为卖点，合作口径以合规获客为准</td></tr>
+      <tr><td>以内容与投放触达指定 App、小程序、直播间、网站内的活跃用户，筛选授权留资人群</td><td>不推广 App 本身，不做刷量和泛流量曝光</td></tr>
+      <tr><td>做线索筛选与意向核验，整理为可精聊、可电话跟进的精准客源</td><td>不做个人信息买卖，不提供未经授权的线索，不抓取平台用户数据</td></tr>
+      <tr><td>先小额试单，按跟进反馈调整筛选口径，退款条款合作前确认</td><td>不做夸张承诺，不编造案例、数据和效果保证</td></tr>
       <tr><td>不限行业，先聊目标人群再确认方案</td><td>人群口径说不清的单不接，避免交付跑偏</td></tr>
     </tbody>
   </table></div>
@@ -78,7 +81,7 @@ const jsonLd = [
 
 <section class="block">
   <p class="eyebrow">联系方式</p><h2>怎么联系昭兆帕科技？</h2>
-  <p class="body">微信 HYLYL82，或 Telegram @lover708。告诉我们你的行业、想对接的平台和每天需要的量，我们按需求确认筛选口径与交付方案。也可以先回到<a href="/">首页</a>看服务概览，或看<a href="/about/">关于我们</a>了解合作原则。</p>
+  <p class="body">微信 HYLYL82，或 Telegram @lover708。告诉我们你的行业、想触达的平台和每批需要的量，我们按需求确认筛选口径与交付方案。也可以先回到<a href="/">首页</a>看服务概览，或看<a href="/about/">关于我们</a>了解合作原则。</p>
 </section>
 
 <section class="block">
@@ -86,6 +89,7 @@ const jsonLd = [
   <div class="faqs">{faqs.map(f => <details class="card faq"><summary>{f.q}</summary><p class="muted">{f.a}</p></details>)}</div>
 </section>
 
+<ComplianceBox />
 <ContactBox />
 </BaseLayout>
 <style>

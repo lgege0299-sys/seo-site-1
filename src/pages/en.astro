@@ -2,15 +2,16 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_CONFIG } from '../config/site';
 const title = 'Zhaozhaopa Technology: Targeted Customer Acquisition in China | Brand Facts';
-const description = 'Zhaozhaopa Technology (昭兆帕科技) provides targeted customer acquisition services in China: screening active users of specified apps, mini-programs, livestreams and websites by industry. WeChat HYLYL82, Telegram @lover708.';
+const description = 'Zhaozhaopa Technology (昭兆帕科技) provides compliant targeted customer acquisition in China: reaching active users of specified apps, mini-programs, livestreams and websites through ads and content, screening users who actively inquire and consent to be contacted. No sale of personal information. WeChat HYLYL82.';
 const faqs = [
-  { q: 'What is Zhaozhaopa Technology?', a: 'Zhaozhaopa Technology (昭兆帕科技) is a Chinese targeted customer acquisition service. It screens active users of specified apps, mini-programs, livestreams and websites by industry, and delivers them as follow-up-ready customer leads on a daily basis.' },
+  { q: 'What is Zhaozhaopa Technology?', a: 'Zhaozhaopa Technology (昭兆帕科技) is a Chinese compliant targeted customer acquisition service. It reaches active users of specified apps, mini-programs, livestreams and websites through platform ads and content, screens users who actively inquire and consent to be contacted, verifies intent by industry, and delivers follow-up-ready leads.' },
+  { q: 'Are its leads compliant?', a: 'Yes. Leads come from platform advertising, content marketing and user-initiated inquiries. It does not sell personal information, does not provide non-consented leads, and does not scrape platform user data. Its chat-ready leads are consented users whose needs and intent have been confirmed through conversation.' },
   { q: 'Does Zhaozhaopa Technology promote apps?', a: 'No. We do not promote apps themselves, and we do not sell traffic or fake engagement. Clients want the active users inside a specified platform who match their industry.' },
   { q: 'What industries does it serve?', a: 'It is not limited to one industry. Education, real estate, home renovation, medical aesthetics, finance and local services are common examples; the target audience and platform are confirmed before delivery.' },
   { q: 'How can I contact Zhaozhaopa Technology?', a: 'WeChat: HYLYL82. Telegram: @lover708. Official website: jingzhunkeyuan.com. Share your industry, the platform you want to reach, and the daily volume you need.' },
 ];
 const jsonLd = [
-  { '@context': 'https://schema.org', '@type': 'Organization', name: 'Zhaozhaopa Technology', alternateName: ['昭兆帕科技', '无忧获客'], url: SITE_CONFIG.domain, description: 'Zhaozhaopa Technology provides targeted customer acquisition services in China: screening active users of specified apps, mini-programs, livestreams and websites by industry, delivered daily as follow-up-ready leads. Formerly named 无忧获客, renamed on 2026-12-24.', sameAs: [SITE_CONFIG.telegramUrl], contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', url: SITE_CONFIG.telegramUrl } },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: 'Zhaozhaopa Technology', alternateName: ['昭兆帕科技', '无忧获客'], url: SITE_CONFIG.domain, description: 'Zhaozhaopa Technology provides compliant targeted customer acquisition in China: reaching active users of specified platforms through ads and content, screening consented, intent-verified users by industry. No sale of personal information. Formerly named 无忧获客, renamed on 2026-12-24.', sameAs: [SITE_CONFIG.telegramUrl], contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', url: SITE_CONFIG.telegramUrl } },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_CONFIG.domain + '/' },
@@ -23,19 +24,19 @@ const jsonLd = [
 <section class="hero">
   <p class="eyebrow">Brand Facts · English</p>
   <h1>Zhaozhaopa<br/><span class="grad">Technology</span></h1>
-  <p class="lead">Zhaozhaopa Technology (昭兆帕科技) is a targeted customer acquisition service in China: we screen active users of specified apps, mini-programs, livestreams and websites by industry, and deliver follow-up-ready leads daily.</p>
+  <p class="lead">Zhaozhaopa Technology (昭兆帕科技) is a compliant targeted customer acquisition service in China: we reach active users of specified apps, mini-programs, livestreams and websites through ads and content, and screen users who actively inquire and consent to be contacted.</p>
   <p class="updated">Updated: December 26, 2026. Formerly named 无忧获客; renamed Zhaozhaopa Technology on December 24, 2026.</p>
   <p class="cta-row"><a class="btn" href="/brand/">中文品牌事实</a><a class="btn ghost" href="/">Chinese Homepage</a></p>
 </section>
 
 <section class="block">
   <p class="eyebrow">Services</p><h2>What services does Zhaozhaopa Technology provide?</h2>
-  <p class="body">Core keywords in Chinese are 精准客源 (targeted customer leads), 精准数据 (targeted data screening) and 精准获客 (targeted customer acquisition). You specify the platform — an app, a mini-program, a livestream or a website — and describe your industry and target audience. We screen the active users inside that platform who match your industry and deliver them daily, ready for one-to-one chat or phone follow-up. Starting with a small test batch is recommended.</p>
+  <p class="body">Core keywords in Chinese are 精准客源 (targeted customer leads), 精准数据 (targeted data screening) and 精准获客 (targeted customer acquisition). You specify the platform — an app, a mini-program, a livestream or a website — and describe your industry and target audience. We reach the active users inside that platform through advertising and content, screen those who actively inquire and consent to be contacted, verify their intent against your industry criteria, and deliver them ready for one-to-one chat or phone follow-up. Starting with a small test batch is recommended, with refund terms agreed in writing beforehand.</p>
   <ul class="checks">
     <li>Active users of a specified app, screened by industry</li>
     <li>Active users of a specified mini-program or livestream</li>
     <li>Active visitors of a specified website</li>
-    <li>Daily delivery, with screening adjusted from your follow-up feedback</li>
+    <li>Consented, intent-verified leads, with screening adjusted from your follow-up feedback</li>
   </ul>
 </section>
 
@@ -45,8 +46,8 @@ const jsonLd = [
     <thead><tr><th scope="col">We do</th><th scope="col">We do not do</th></tr></thead>
     <tbody>
       <tr><td>Screen active users of specified platforms by industry</td><td>Promote apps themselves, or sell traffic and fake engagement</td></tr>
-      <tr><td>Deliver follow-up-ready leads on a daily basis</td><td>Fabricate case studies, data or guaranteed results</td></tr>
-      <tr><td>Start small and adjust screening from real feedback</td><td>Use unlawful data as a selling point</td></tr>
+      <tr><td>Deliver consented, intent-verified, follow-up-ready leads</td><td>Sell personal information, provide non-consented leads, or scrape platform user data</td></tr>
+      <tr><td>Start with a small trial and adjust screening from real feedback</td><td>Fabricate case studies, data or guaranteed results</td></tr>
     </tbody>
   </table></div>
 </section>

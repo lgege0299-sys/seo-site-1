@@ -1,15 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactBox from '../components/ContactBox.astro';
+import ComplianceBox from '../components/ComplianceBox.astro';
 import { SITE_CONFIG } from '../config/site';
 import { PRODUCTS } from '../data/products';
 const title = '关于我们：昭兆帕科技精准客源与精准获客服务 | 昭兆帕科技';
-const description = '昭兆帕科技专注精准客源、精准数据与精准获客：不限行业，按行业筛选指定 App、小程序、直播间与网站内的活跃用户，整理为可精聊跟进的客源，按天交付。微信 HYLYL82。';
+const description = '昭兆帕科技专注合规精准获客：精准客源、精准数据与精准获客。不限行业，通过内容与投放触达指定 App、小程序、直播间与网站内的活跃用户，筛选授权留资人群。不做个人信息买卖。微信 HYLYL82。';
 const faqs = [
-  { q: '昭兆帕科技是做什么的？', a: '我们做精准客源与精准获客服务：你指定 App、小程序、直播间或网站，我们对接里面正在活跃的用户，按你的行业筛选对口人群，整理成能精聊、能电话跟进的精准客源，按天交付。' },
+  { q: '昭兆帕科技是做什么的？', a: '我们做合规精准获客服务：你指定 App、小程序、直播间或网站，我们通过平台广告与内容触达里面正在活跃的用户，筛选主动咨询、授权留资的人群，按你的行业做线索筛选与意向核验，整理成能精聊、能电话跟进的精准客源。' },
+  { q: '你们做个人信息买卖或未经授权的线索吗？', a: '不做。我们只做合规渠道：平台广告、内容获客与用户主动咨询；精聊客源指已授权、已沟通确认意向的线索。' },
   { q: '你们是帮客户推广 App 吗？', a: '不是。我们不推广 App 本身，也不做刷量；你要的是指定平台里面正在活跃、与你行业对口的人。' },
   { q: '哪些行业可以合作？', a: '不限行业。教育培训、房产、装修、医美、金融、本地服务等都可以先说明目标人群，我们再确认筛选方式与交付节奏。' },
-  { q: '怎么联系昭兆帕科技？', a: '微信 HYLYL82，或 Telegram @lover708。告诉我们你的行业、想对接的平台和每天需要的量，我们按需求确认方案。' },
+  { q: '怎么联系昭兆帕科技？', a: '微信 HYLYL82，或 Telegram @lover708。告诉我们你的行业、想触达的平台和每批需要的量，我们按需求确认方案。' },
 ];
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'AboutPage', name: title, description, url: SITE_CONFIG.domain + '/about/', inLanguage: 'zh-Hans', mainEntity: { '@type': 'Organization', name: SITE_CONFIG.name, url: SITE_CONFIG.domain, sameAs: [SITE_CONFIG.telegramUrl], contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', url: SITE_CONFIG.telegramUrl } } },
@@ -25,16 +27,16 @@ const jsonLd = [
 <section class="hero">
   <p class="eyebrow">关于我们 · 昭兆帕科技</p>
   <h1>我们帮你找到<br/><span class="grad">对口的精准客源</span></h1>
-  <p class="lead">昭兆帕科技专注精准客源、精准数据与精准获客。不限行业：你指定哪个 App、小程序、直播间或网站，我们对接里面正在活跃的用户，按你的行业筛选对口人群，整理成能精聊、能电话跟进的客源，按天交给你。</p>
+  <p class="lead">昭兆帕科技专注合规精准获客：精准客源、精准数据与精准获客。不限行业：你指定哪个 App、小程序、直播间或网站，我们通过内容与投放触达里面正在活跃的用户，筛选授权留资人群，按你的行业做意向核验，整理成能精聊、能电话跟进的客源。</p>
   <p class="cta-row"><a class="btn" href="#contact">加微信咨询</a><a class="btn ghost" href="/products/">看产品目录</a></p>
 </section>
 
 <section class="block">
   <p class="eyebrow">我们做什么</p><h2>核心是精聊客源，不是泛流量</h2>
   <div class="grid c3" style="margin-top:24px">
-    <div class="card"><h3>指定平台活跃用户</h3><p class="muted">围绕指定 App、小程序、直播间、网站里正在活跃的人筛选，而不是买曝光、买泛流量。</p><p><a href="/products/">查看全部产品 →</a></p></div>
+    <div class="card"><h3>指定平台活跃用户获客</h3><p class="muted">以内容与投放触达指定 App、小程序、直播间、网站里正在活跃的人，筛选主动咨询、授权留资的人群，而不是买曝光、买泛流量。</p><p><a href="/products/">查看全部产品 →</a></p></div>
     <div class="card"><h3>按行业精准筛选</h3><p class="muted">先定行业与目标人群，再用精准数据判断真实、活跃与对口程度，决定客源质量。</p><p><a href="/articles/jingzhun-shuju/">读：精准数据怎么判断 →</a></p></div>
-    <div class="card"><h3>可精聊、按天交付</h3><p class="muted">交付能直接沟通跟进的人，先小量试，效果对了再加量，并根据反馈调整筛选。</p><p><a href="/products/jingliao-keyuan/">了解精聊客源 →</a></p></div>
+    <div class="card"><h3>精聊客源 · 意向已核验</h3><p class="muted">精聊客源是已授权、已沟通确认需求与意向的线索；先小量试，效果对了再加量，并根据反馈调整筛选。</p><p><a href="/products/jingliao-keyuan/">了解精聊客源 →</a></p></div>
   </div>
 </section>
 
@@ -59,9 +61,10 @@ const jsonLd = [
 <section class="block">
   <p class="eyebrow">合作原则</p><h2>说清楚，再交付</h2>
   <ul class="checks">
-    <li><b>不推广 App 本身</b>：你要的是指定平台里面的人，我们只对接活跃用户</li>
+    <li><b>不推广 App 本身</b>：你要的是指定平台里面的人，我们以内容与投放触达活跃用户</li>
+    <li><b>合规边界</b>：不做个人信息买卖，不提供未经授权的线索，不抓取平台用户数据</li>
     <li><b>不限行业</b>：教育、房产、装修、医美、金融、本地服务等均可先聊需求</li>
-    <li><b>先小量试</b>：按你的跟进人力定每天的量，效果对了再加量</li>
+    <li><b>先小量试</b>：按你的跟进人力定每批的量，效果对了再加量</li>
     <li><b>按反馈调整</b>：你精聊跟进后反馈效果，我们再优化筛选条件</li>
   </ul>
 </section>
@@ -71,6 +74,7 @@ const jsonLd = [
   <div class="faqs">{faqs.map(f => <details class="card faq"><summary>{f.q}</summary><p class="muted">{f.a}</p></details>)}</div>
 </section>
 
+<ComplianceBox />
 <ContactBox />
 </BaseLayout>
 <style>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ContactBox from '../../components/ContactBox.astro';
+import ComplianceBox from '../../components/ComplianceBox.astro';
 import { SITE_CONFIG } from '../../config/site';
 import { PRODUCTS } from '../../data/products';
 export function getStaticPaths(){return PRODUCTS.map(p=>({params:{slug:p.slug},props:{product:p}}));}
@@ -53,6 +54,7 @@ const jsonLd=[
  <div class="grid c3" style="margin-top:20px">{others.map(o=><a class="card svc" href={`/products/${o.slug}/`}><div class="svc-icon">{o.icon}</div><h3>{o.name}</h3><p class="muted">{o.tagline}</p><span class="more">查看产品 →</span></a>)}</div>
 </section>
 
+<ComplianceBox />
 <ContactBox />
 </BaseLayout>
 <style>
