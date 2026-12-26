@@ -27,14 +27,12 @@ const jsonLd=[
 ---
 <BaseLayout jsonLd={jsonLd}>
 <section class="hero">
- <div>
-  <p class="eyebrow">昭兆帕科技 · 精准客源服务</p>
-  <h1>精准获客，从对口的<br/><span class="grad">精准客源</span>开始</h1>
-  <p class="lead">你指定哪个 App、小程序、直播间或网站，我们对接里面正在活跃的用户，按你的行业筛选对口人群，整理成能精聊、能电话跟进的精准客源，按天交给你。不是帮你推广 App，你要的是里面的人。</p>
-  <p class="cta-row"><a class="btn" href="#contact">加微信要客源</a><a class="btn ghost" href="/products/">看产品目录</a></p>
-  <ul class="points"><li>✓ 不限行业</li><li>✓ 按行业筛选</li><li>✓ 可精聊跟进</li><li>✓ 按天交付</li></ul>
- </div>
- <div class="hero-img"><img src="/images/hero.svg" alt="业务顾问拿着手机与客户沟通精准客源的插画" width="640" height="640" fetchpriority="high" /></div>
+ <p class="eyebrow">昭兆帕科技 · 精准客源服务</p>
+ <h1>精准获客<br/>从对口的<span class="grad">精准客源</span>开始</h1>
+ <p class="lead">你指定哪个 App、小程序、直播间或网站，我们对接里面正在活跃的用户，按你的行业筛选对口人群，整理成能精聊、能电话跟进的精准客源，按天交给你。不是帮你推广 App，你要的是里面的人。</p>
+ <p class="cta-row"><a class="btn" href="#contact">加微信要客源</a><a class="btn ghost" href="/products/">看产品目录</a></p>
+ <ul class="points"><li>不限行业</li><li>按行业筛选</li><li>可精聊跟进</li><li>按天交付</li></ul>
+ <div class="marquee" aria-hidden="true"><span>精准客源 ✦ 精准数据 ✦ 精准获客 ✦ 精聊客源 ✦ 按天交付 ✦&nbsp;</span><span>精准客源 ✦ 精准数据 ✦ 精准获客 ✦ 精聊客源 ✦ 按天交付 ✦&nbsp;</span></div>
 </section>
 
 <section id="services" class="block">
@@ -92,27 +90,32 @@ const jsonLd=[
 <ContactBox />
 </BaseLayout>
 <style>
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:64px 0 20px}
-.lead{font-size:1.13rem;color:var(--muted);margin:20px 0 26px}
-.cta-row{display:flex;gap:14px;flex-wrap:wrap}
-.points{display:flex;gap:10px;flex-wrap:wrap;list-style:none;padding:0;margin:24px 0 0}
-.points li{background:#fff;border:1px solid var(--border);color:var(--accent);border-radius:999px;padding:7px 16px;font-size:.92rem;font-weight:700;box-shadow:var(--shadow-sm)}
-.hero-img img{border-radius:28px;box-shadow:var(--shadow);border:6px solid #fff;width:100%;object-fit:cover}
-.svc{text-decoration:none;color:var(--ink);display:block;transition:transform .2s,box-shadow .2s}
-.svc:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.svc-icon{font-family:ui-monospace,monospace;font-size:.85rem;font-weight:700;letter-spacing:.18em;color:var(--accent2);margin-bottom:14px}.more{color:var(--accent2);font-weight:700}
-.split{display:grid;grid-template-columns:.95fr 1.05fr;gap:36px;align-items:center}
-.checks{list-style:none;padding:0;margin:18px 0 24px}.checks li{padding:10px 0 10px 34px;position:relative;border-bottom:1px dashed var(--border)}
-.checks li::before{content:"✓";position:absolute;left:0;top:10px;width:24px;height:24px;display:grid;place-items:center;background:var(--accent);color:#fff;border-radius:50%;font-size:.8rem;font-weight:800}
-.step span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--cta);color:#fff;font-weight:800;margin-bottom:12px}
-.feature{display:grid;grid-template-columns:1fr;max-width:860px;gap:30px;align-items:center;background:var(--panel);color:#eafff2;border-radius:28px;padding:40px;box-shadow:var(--shadow)}
-.feature h2{color:#fff}.feature img{border-radius:22px;border:5px solid rgba(255,255,255,.85);width:100%;object-fit:cover}
-.eyebrow.light{background:rgba(255,255,255,.2);color:#fff}
-.chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.chips a{background:#fff;border:1px solid var(--border);border-radius:999px;padding:10px 22px;text-decoration:none;color:var(--ink);font-weight:700;box-shadow:var(--shadow-sm)}
-.chips a:hover{color:var(--accent);border-color:var(--accent)}
-.faq{margin:14px 0;padding:20px 26px}.faq summary{cursor:pointer;font-weight:800;font-size:1.05rem;list-style:none}
-.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"＋";float:right;color:var(--accent2)}
+.hero{text-align:center;padding:76px 0 10px;position:relative}
+.hero h1{font-size:clamp(3rem,9.5vw,7.5rem)}
+.lead{font-size:1.15rem;color:var(--muted);margin:28px auto;max-width:780px;font-weight:600}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.cta-row .btn{font-size:1.05rem;padding:16px 36px}
+.points{display:flex;gap:12px;flex-wrap:wrap;list-style:none;padding:0;margin:30px 0 0;justify-content:center}
+.points li{background:#fff;border:2.5px solid #111;color:#111;border-radius:0;padding:8px 18px;font-size:.95rem;font-weight:900;box-shadow:4px 4px 0 #111}
+.points li:nth-child(odd){transform:rotate(-1.2deg);background:#ffd23f}
+.points li:nth-child(even){transform:rotate(1deg)}
+.marquee{margin:52px calc(50% - 50vw) 0;background:#111;color:#f2efe4;border-top:3px solid #111;border-bottom:3px solid #111;padding:12px 0;overflow:hidden;white-space:nowrap;font-weight:900;font-size:1.15rem;letter-spacing:.06em;transform:rotate(-1deg)}
+.marquee span{display:inline-block;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+.svc{text-decoration:none;color:var(--ink);display:block;transition:transform .16s cubic-bezier(.16,1,.3,1),box-shadow .16s}
+.svc:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 #111}
+.svc-icon{font-family:ui-monospace,monospace;font-size:.9rem;font-weight:900;letter-spacing:.18em;color:#fff;background:#2438ff;display:inline-block;padding:3px 10px;border:2px solid #111;margin-bottom:16px}.more{color:#ff3d00;font-weight:900}
+.checks{list-style:none;padding:0;margin:18px 0 24px;max-width:860px}.checks li{padding:13px 0 13px 42px;position:relative;border-bottom:2.5px solid #111;font-weight:600}
+.checks li::before{content:"✓";position:absolute;left:0;top:11px;width:28px;height:28px;display:grid;place-items:center;background:#ff3d00;color:#fff;border:2.5px solid #111;border-radius:0;font-size:.85rem;font-weight:900}
+.step span{display:grid;place-items:center;width:44px;height:44px;border-radius:0;background:#ffd23f;color:#111;border:2.5px solid #111;box-shadow:4px 4px 0 #111;font-weight:900;font-size:1.15rem;margin-bottom:14px}
+.feature{background:#2438ff;color:#fff;border:3px solid #111;border-radius:6px;padding:44px;box-shadow:10px 10px 0 #111;max-width:920px}
+.feature h2{color:#fff}.feature p{font-weight:600}
+.eyebrow.light{background:#ffd23f;color:#111}
+.chips{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.chips a{background:#fff;border:2.5px solid #111;border-radius:0;padding:11px 24px;text-decoration:none;color:#111;font-weight:900;box-shadow:4px 4px 0 #111}
+.chips a:hover{background:#ffd23f;transform:translate(-2px,-2px)}
+.faq{margin:16px 0;padding:20px 26px}.faq summary{cursor:pointer;font-weight:900;font-size:1.05rem;list-style:none}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"＋";float:right;color:#ff3d00;font-weight:900}
 .faq[open] summary::after{content:"－"}
-@media(max-width:900px){.hero,.split,.feature{grid-template-columns:1fr}.hero{padding-top:40px}}
+@media(max-width:640px){.hero{padding-top:44px}.feature{padding:28px 22px}.cta-row .btn{width:100%}}
 </style>
