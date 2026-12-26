@@ -11,14 +11,14 @@ const faqs=[
  {q:'怎么交付？',a:'确认行业、平台与每天需要的量后，按天整理交付，你可以直接精聊或电话跟进。'},
 ];
 const services=[
- {icon:'🎯',t:'精准获客',d:'先定行业和目标人群，再找对口的活跃用户，不撒网买泛流量。',href:'/articles/jingzhun-huoke/'},
- {icon:'👥',t:'精准客源',d:'按行业筛选、能精聊能电话跟进的客源，按天交付。',href:'/articles/jingzhun-keyuan/'},
- {icon:'📊',t:'精准数据',d:'数据真实、活跃、与行业对口，决定客源质量。',href:'/articles/jingzhun-shuju/'},
- {icon:'📱',t:'指定 App 活跃用户',d:'你指定 App，我们对接里面正在活跃、与你行业对口的用户。',href:'/products/app-huoyue-yonghu/'},
- {icon:'🛍️',t:'小程序 · 直播间 · 网站',d:'围绕指定小程序、直播间、网站的活跃人群筛选。',href:'/products/'},
- {icon:'💬',t:'精聊客源',d:'能直接沟通的客源，聊得起来才算数。',href:'/products/jingliao-keyuan/'},
+ {icon:'01',t:'精准获客',d:'先定行业和目标人群，再找对口的活跃用户，不撒网买泛流量。',href:'/articles/jingzhun-huoke/'},
+ {icon:'02',t:'精准客源',d:'按行业筛选、能精聊能电话跟进的客源，按天交付。',href:'/articles/jingzhun-keyuan/'},
+ {icon:'03',t:'精准数据',d:'数据真实、活跃、与行业对口，决定客源质量。',href:'/articles/jingzhun-shuju/'},
+ {icon:'04',t:'指定 App 活跃用户',d:'你指定 App，我们对接里面正在活跃、与你行业对口的用户。',href:'/products/app-huoyue-yonghu/'},
+ {icon:'05',t:'小程序 · 直播间 · 网站',d:'围绕指定小程序、直播间、网站的活跃人群筛选。',href:'/products/'},
+ {icon:'06',t:'精聊客源',d:'能直接沟通的客源，聊得起来才算数。',href:'/products/jingliao-keyuan/'},
 ];
-const industries=['教育培训','房产','装修','金融贷款','医美','本地服务','电商','律所','汽车','招商加盟'];
+const industries=[['教育培训','/articles/jiaoyu-peixun-jingzhun-keyuan/'],['房产','/articles/fangchan-jingzhun-keyuan/'],['装修','/articles/zhuangxiu-jingzhun-keyuan/'],['医美','/articles/yimei-jingzhun-keyuan/'],['金融贷款','#contact'],['本地服务','#contact'],['电商','#contact'],['律所','#contact'],['汽车','#contact'],['招商加盟','#contact']];
 const jsonLd=[
  {'@context':'https://schema.org','@type':'WebSite',name:SITE_CONFIG.name,url:SITE_CONFIG.domain},
  {'@context':'https://schema.org','@type':'Organization',name:SITE_CONFIG.name,url:SITE_CONFIG.domain,sameAs:[SITE_CONFIG.telegramUrl],contactPoint:{'@type':'ContactPoint',contactType:'customer service',url:SITE_CONFIG.telegramUrl}},
@@ -42,8 +42,7 @@ const jsonLd=[
  <div class="grid c3" style="margin-top:24px">{services.map(s=><a class="card svc" href={s.href}><div class="svc-icon">{s.icon}</div><h3>{s.t}</h3><p class="muted">{s.d}</p><span class="more">了解更多 →</span></a>)}</div>
 </section>
 
-<section class="block split">
- <div class="hero-img"><img src="/images/hero.svg" alt="顾问通过视频和聊天与客户沟通需求的插画" width="640" height="640" loading="lazy" /></div>
+<section class="block">
  <div>
   <p class="eyebrow">为什么选我们</p><h2>先聊清楚需求，再按天交付</h2>
   <ul class="checks">
@@ -71,13 +70,12 @@ const jsonLd=[
   <div><p class="eyebrow light">专题</p><h2>精准数据，决定客源质量</h2>
   <p>客源准不准，取决于数据是否真实、活跃、与行业对口。我们在专题文章里拆解精准数据的判断方法，帮助你在投入前先看懂质量。</p>
   <p><a class="btn" href="/articles/jingzhun-shuju/">阅读：精准数据怎么判断</a></p></div>
-  <img src="/images/hero.svg" alt="手机漏斗筛选精准客源的插画" width="520" height="520" loading="lazy" />
  </div>
 </section>
 
 <section class="block">
  <p class="eyebrow">适用行业</p><h2>不限行业，这些都在做</h2>
- <div class="chips">{industries.map(i=><a href="#contact">{i}</a>)}</div>
+ <div class="chips">{industries.map(([n,h])=><a href={h}>{n}</a>)}</div>
 </section>
 
 <section class="block">
@@ -102,12 +100,12 @@ const jsonLd=[
 .hero-img img{border-radius:28px;box-shadow:var(--shadow);border:6px solid #fff;width:100%;object-fit:cover}
 .svc{text-decoration:none;color:var(--ink);display:block;transition:transform .2s,box-shadow .2s}
 .svc:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.svc-icon{font-size:1.9rem;margin-bottom:10px}.more{color:var(--accent2);font-weight:700}
+.svc-icon{font-family:ui-monospace,monospace;font-size:.85rem;font-weight:700;letter-spacing:.18em;color:var(--accent2);margin-bottom:14px}.more{color:var(--accent2);font-weight:700}
 .split{display:grid;grid-template-columns:.95fr 1.05fr;gap:36px;align-items:center}
 .checks{list-style:none;padding:0;margin:18px 0 24px}.checks li{padding:10px 0 10px 34px;position:relative;border-bottom:1px dashed var(--border)}
 .checks li::before{content:"✓";position:absolute;left:0;top:10px;width:24px;height:24px;display:grid;place-items:center;background:var(--accent);color:#fff;border-radius:50%;font-size:.8rem;font-weight:800}
 .step span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--cta);color:#fff;font-weight:800;margin-bottom:12px}
-.feature{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;background:var(--panel);color:#eafff2;border-radius:28px;padding:40px;box-shadow:var(--shadow)}
+.feature{display:grid;grid-template-columns:1fr;max-width:860px;gap:30px;align-items:center;background:var(--panel);color:#eafff2;border-radius:28px;padding:40px;box-shadow:var(--shadow)}
 .feature h2{color:#fff}.feature img{border-radius:22px;border:5px solid rgba(255,255,255,.85);width:100%;object-fit:cover}
 .eyebrow.light{background:rgba(255,255,255,.2);color:#fff}
 .chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}

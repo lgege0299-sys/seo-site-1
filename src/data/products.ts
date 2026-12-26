@@ -18,7 +18,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'app-huoyue-yonghu',
     name: '指定App活跃用户',
-    icon: '📱',
+    icon: '01',
     tagline: '你指定 App，我们对接里面正在活跃、对口你行业的用户。',
     title: '指定App活跃用户客源：精准客源按天交付 | 昭兆帕科技',
     description: '昭兆帕科技指定App活跃用户服务：你指定哪个App，我们按行业筛选里面正在活跃的用户，整理成可精聊、可电话跟进的精准客源，按天交付。不是推广App。',
@@ -39,7 +39,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'xiaochengxu-huoyue-yonghu',
     name: '小程序活跃用户',
-    icon: '🛍️',
+    icon: '02',
     tagline: '围绕指定小程序的活跃人群，按行业筛选精准客源。',
     title: '小程序活跃用户客源：精准获客按行业筛选 | 昭兆帕科技',
     description: '昭兆帕科技小程序活跃用户服务：围绕你指定的小程序活跃人群，按行业筛选对口用户，整理为可精聊跟进的精准客源与精准数据，按天交付。',
@@ -60,7 +60,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'zhibojian-huoyue-yonghu',
     name: '直播间活跃用户',
-    icon: '🎥',
+    icon: '03',
     tagline: '对接指定直播间里的活跃观众，筛选对口你行业的客源。',
     title: '直播间活跃用户客源：精准客源精聊跟进 | 昭兆帕科技',
     description: '昭兆帕科技直播间活跃用户服务：你指定直播间，我们筛选里面活跃、与你行业对口的观众，整理成可精聊的精准客源，按天交付。不是刷人气。',
@@ -81,7 +81,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'wangzhan-huoyue-yonghu',
     name: '网站活跃用户',
-    icon: '🌐',
+    icon: '04',
     tagline: '围绕指定网站的活跃访客，按行业整理精准客源。',
     title: '网站活跃用户客源：精准数据筛选按天交付 | 昭兆帕科技',
     description: '昭兆帕科技网站活跃用户服务：围绕你指定网站的活跃访客，按行业筛选对口人群，依托精准数据整理为可跟进的精准客源，按天交付。',
@@ -102,7 +102,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'dianxiao-mingdan-rigong',
     name: '电销名单日供',
-    icon: '☎️',
+    icon: '05',
     tagline: '按行业筛选的电话名单，每天稳定供应，拿起电话就能打。',
     title: '电销名单日供：精准客源电话名单按天交付 | 昭兆帕科技',
     description: '昭兆帕科技电销名单日供：按行业筛选指定平台活跃用户，整理为可电话跟进的精准客源名单，每天稳定供应，先小量试再加量。',
@@ -123,7 +123,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'jingliao-keyuan',
     name: '精聊客源',
-    icon: '💬',
+    icon: '06',
     tagline: '能直接聊起来的客源，聊得起来才算数。',
     title: '精聊客源：可直接沟通的精准客源按天交付 | 昭兆帕科技',
     description: '昭兆帕科技精聊客源：按行业筛选指定App、小程序、直播间、网站活跃用户，交付能直接沟通的精准客源，助力精准获客，按天交付。',

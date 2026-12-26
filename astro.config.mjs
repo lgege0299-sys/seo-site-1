@@ -1,10 +1,19 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-
-// 上线前替换为真实域名（与 src/config/site.ts、public/robots.txt 保持一致）
+import { readdirSync, readFileSync } from 'node:fs';
+const lastmod = {};
+for (const f of readdirSync('./src/content/articles')) {
+  const t = readFileSync('./src/content/articles/' + f, 'utf8');
+  const m = t.match(/updatedDate:\s*([0-9-]+)/) || t.match(/pubDate:\s*([0-9-]+)/);
+  if (m) lastmod['/articles/' + f.replace(/\.md$/, '') + '/'] = m[1];
+}
 export default defineConfig({
   site: 'https://jingzhunkeyuan.com',
-  integrations: [sitemap()],
+  integrations: [sitemap({ serialize(item) {
+    const path = new URL(item.url).pathname;
+    if (lastmod[path]) item.lastmod = lastmod[path];
+    return item;
+  } })],
   trailingSlash: 'always',
   build: { format: 'directory' },
 });

@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "prebuild": "node scripts/gen-assets.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.2.1",
