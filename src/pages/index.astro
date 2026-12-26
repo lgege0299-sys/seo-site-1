@@ -23,7 +23,7 @@ const services=[
  {icon:'08',t:'400固话个人运营推广获客',d:'400企业电话开通运营，统一接入来电咨询，提高转化。',href:'/products/400-dianhua-yunying-huoke/'},
  {icon:'09',t:'百度广点通快手优化埋点',d:'投流客户自己的广告户转化埋点与增量优化。',href:'/products/baidu-guangdiantong-kuaishou-youhua-maidian/'},
 ];
-const industries=[['教育培训','/articles/jiaoyu-peixun-jingzhun-keyuan/'],['房产','/articles/fangchan-jingzhun-keyuan/'],['装修','/articles/zhuangxiu-jingzhun-keyuan/'],['医美','/articles/yimei-jingzhun-keyuan/'],['金融贷款','#contact'],['本地服务','#contact'],['电商','#contact'],['律所','#contact'],['汽车','#contact'],['招商加盟','#contact']];
+const industries=[['教育培训','/industries/jiaoyu-peixun/'],['房产','/industries/fangchan/'],['装修','/industries/zhuangxiu/'],['医美','/industries/yimei/'],['金融贷款','/industries/jinrong-daikuan/'],['本地服务','/industries/bendi-fuwu/'],['电商','/industries/dianshang/'],['招商加盟','/industries/zhaoshang-jiameng/'],['律所','#contact'],['汽车','#contact']];
 const jsonLd=[
  {'@context':'https://schema.org','@type':'WebSite',name:SITE_CONFIG.name,url:SITE_CONFIG.domain},
  {'@context':'https://schema.org','@type':'Organization',name:SITE_CONFIG.name,url:SITE_CONFIG.domain,sameAs:[SITE_CONFIG.telegramUrl],contactPoint:{'@type':'ContactPoint',contactType:'customer service',url:SITE_CONFIG.telegramUrl}},
@@ -79,6 +79,7 @@ const jsonLd=[
 <section class="block">
  <p class="eyebrow">适用行业</p><h2>不限行业，这些都在做</h2>
  <div class="chips">{industries.map(([n,h])=><a href={h}>{n}</a>)}</div>
+ <p style="margin-top:18px"><a href="/industries/">查看全部适用行业 →</a></p>
 </section>
 
 <section class="block">

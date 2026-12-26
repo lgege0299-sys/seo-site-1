@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactBox from '../../components/ContactBox.astro';
+import ComplianceBox from '../../components/ComplianceBox.astro';
+import { SITE_CONFIG } from '../../config/site';
+import { INDUSTRIES } from '../../data/industries';
+const jsonLd=[
+ {'@context':'https://schema.org','@type':'ItemList',name:'适用行业',itemListElement:INDUSTRIES.map((p,i)=>({'@type':'ListItem',position:i+1,name:`${p.name}精准客源`,url:`${SITE_CONFIG.domain}/industries/${p.slug}/`}))},
+ {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'首页',item:SITE_CONFIG.domain+'/'},{'@type':'ListItem',position:2,name:'适用行业',item:SITE_CONFIG.domain+'/industries/'}]},
+ {'@context':'https://schema.org','@type':'FAQPage',mainEntity:[
+  {'@type':'Question',name:'适用行业有哪些？',acceptedAnswer:{'@type':'Answer',text:'不限行业。目前重点服务教育培训、房产、装修、医美、金融贷款、本地服务、电商、招商加盟等行业，其他行业也可以先说明目标人群，我们确认筛选方式。'}},
+  {'@type':'Question',name:'每个行业的客源怎么筛选？',acceptedAnswer:{'@type':'Answer',text:'行业不同，筛选维度不同：教育按课程与年龄段，房产按区域与预算，装修按交房节点，医美按项目与到店半径。共同点是只交付主动咨询、授权留资并已核验意向的人群。'}},
+  {'@type':'Question',name:'我的行业不在列表里怎么办？',acceptedAnswer:{'@type':'Answer',text:'加微信 HYLYL82 或 Telegram @lover708 说明你的行业与目标人群，我们确认能否筛选、怎么交付，先小额试单。'}},
+ ]},
+];
+---
+<BaseLayout title="适用行业：各行业精准客源与精准获客 | 昭兆帕科技" description="昭兆帕科技适用行业：教育培训、房产、装修、医美、金融贷款、本地服务、电商、招商加盟等行业精准客源。按行业维度做精准数据筛选，触达活跃用户，筛选授权留资人群，意向核验后交付。不限行业。" keywords={['适用行业','精准客源','精准获客','精准数据','行业客源']} jsonLd={jsonLd}>
+<section class="block">
+ <nav class="muted" aria-label="面包屑"><a href="/">首页</a> / 适用行业</nav>
+ <p class="eyebrow" style="margin-top:18px">适用行业</p>
+ <h1>不限行业，按行业找对口的人</h1>
+ <p class="muted lead">行业不同，筛选维度不同：教育培训按课程人群和年龄段，房产按城市区域和购房意向，装修按交房节点和户型，医美按项目和到店半径，金融贷款按资质和需求，本地服务按服务半径，电商按品类和购买意向，招商加盟按投资预算和意向城市。核心都是先用精准数据把人群圈准，再交付主动咨询、授权留资、意向已核验的精准客源。点进你的行业，看筛选方式与适合的产品。</p>
+ <div class="grid c3" style="margin-top:28px">
+  {INDUSTRIES.map(p=><a class="card svc" href={`/industries/${p.slug}/`}><div class="svc-icon">{p.icon}</div><h2>{p.name}精准客源</h2><p class="muted">{p.tagline}</p><span class="more">查看行业方案 →</span></a>)}
+ </div>
+</section>
+<section class="block">
+ <h2>行业不同，精准获客的方法也不同</h2>
+ <p class="muted">精准获客不是撒网买流量，而是先定行业与目标人群，再以内容与投放触达指定 App、小程序、直播间或网站里正在活跃的用户。教育培训的家长、房产的购房者、装修的业主、医美的求美者，活跃的平台和咨询习惯都不一样，筛选口径必须按行业来定，交付的客源才能精聊、能电话跟进。</p>
+ <p class="muted">先看懂再投入：<a href="/articles/jingzhun-huoke/">精准获客怎么做</a>、<a href="/articles/jingzhun-keyuan/">精准客源是什么</a>、<a href="/articles/jingzhun-shuju/">精准数据怎么判断</a>。产品怎么选见<a href="/products/">产品目录</a>。</p>
+ <h2>常见问题</h2>
+ <h3>适用行业有哪些？</h3><p class="muted">不限行业。重点服务教育培训、房产、装修、医美、金融贷款、本地服务、电商、招商加盟，其他行业也可以先说明目标人群确认筛选方式。</p>
+ <h3>线索来源合规吗？</h3><p class="muted">合规。只做平台广告、内容获客与用户主动咨询等合规渠道，筛选授权留资人群并核验意向；不做个人信息买卖，不提供未经授权的线索。</p>
+ <h3>我的行业不在列表里怎么办？</h3><p class="muted">加微信 HYLYL82 或 Telegram @lover708 说明行业与目标人群，先小额试单验证对口程度，再加量。</p>
+</section>
+<ComplianceBox />
+<ContactBox />
+</BaseLayout>
+<style>.lead{font-size:1.12rem;font-weight:600;max-width:860px}
+.svc{text-decoration:none;color:var(--ink);display:block;transition:transform .16s cubic-bezier(.16,1,.3,1),box-shadow .16s}
+.svc:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 #2b2b2b}
+.svc-icon{font-family:ui-monospace,monospace;font-size:.9rem;font-weight:900;letter-spacing:.18em;color:#fff;background:#4353d6;display:inline-block;padding:3px 10px;border:2px solid #2b2b2b;margin-bottom:16px}.more{color:#e8502a;font-weight:900}
+.svc h2{font-size:1.35rem}</style>

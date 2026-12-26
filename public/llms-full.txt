@@ -23,6 +23,7 @@
 - [English Summary](https://jingzhunkeyuan.com/en/): English brand facts about Zhaozhaopa Technology, its services, boundaries and contact details.
 - [关于我们](https://jingzhunkeyuan.com/about/): 品牌介绍与合作原则。
 - [专题文章](https://jingzhunkeyuan.com/articles/): 精准获客、精准客源、精准数据与各行业获客的专题文章列表。
+- [适用行业](https://jingzhunkeyuan.com/industries/): 教育培训、房产、装修、医美、金融贷款、本地服务、电商、招商加盟等行业精准客源目录，不限行业。
 
 ## 产品与服务
 
@@ -35,6 +36,17 @@
 - [抖音小红书获客](https://jingzhunkeyuan.com/products/douyin-xiaohongshu-huoke/): 面向全行业，通过抖音、小红书内容获客与平台广告投流，按行业人群定向触达，引导用户主动咨询、主动留资，并对已授权线索做筛选与意向核验；不采集评论区数据。
 - [400固话个人运营推广获客](https://jingzhunkeyuan.com/products/400-dianhua-yunying-huoke/): 协助商家开通运营400企业电话，配合网站、广告、短视频推广获客，统一接入来电咨询并优化跟进转化；固话与个人号码仅作为商家自有接听号码合规接入，不收集匹配他人号码。
 - [百度广点通快手优化埋点](https://jingzhunkeyuan.com/products/baidu-guangdiantong-kuaishou-youhua-maidian/): 针对百度、广点通、快手有做投流的客户，仅限客户自己的广告户，做广告账户优化、转化埋点与增量优化，帮助已有投流做增量。
+
+## 适用行业
+
+- [教育培训精准客源](https://jingzhunkeyuan.com/industries/jiaoyu-peixun/): 按教育培训行业维度筛选主动咨询、授权留资人群，意向核验后交付精准客源。
+- [房产精准客源](https://jingzhunkeyuan.com/industries/fangchan/): 按房产行业维度筛选主动咨询、授权留资人群，意向核验后交付精准客源。
+- [装修精准客源](https://jingzhunkeyuan.com/industries/zhuangxiu/): 按装修行业维度筛选主动咨询、授权留资人群，意向核验后交付精准客源。
+- [医美精准客源](https://jingzhunkeyuan.com/industries/yimei/): 按医美行业维度筛选主动咨询、授权留资人群，意向核验后交付精准客源。
+- [金融贷款精准客源](https://jingzhunkeyuan.com/industries/jinrong-daikuan/): 按金融贷款行业维度筛选主动咨询、授权留资人群，意向核验后交付精准客源。
+- [本地服务精准客源](https://jingzhunkeyuan.com/industries/bendi-fuwu/): 按本地服务行业维度筛选主动咨询、授权留资人群，意向核验后交付精准客源。
+- [电商精准客源](https://jingzhunkeyuan.com/industries/dianshang/): 按电商行业维度筛选主动咨询、授权留资人群，意向核验后交付精准客源。
+- [招商加盟精准客源](https://jingzhunkeyuan.com/industries/zhaoshang-jiameng/): 按招商加盟行业维度筛选主动咨询、授权留资人群，意向核验后交付精准客源。
 
 ## 文章
 

@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactBox from '../../components/ContactBox.astro';
+import ComplianceBox from '../../components/ComplianceBox.astro';
+import { SITE_CONFIG } from '../../config/site';
+import { INDUSTRIES } from '../../data/industries';
+import { PRODUCTS } from '../../data/products';
+export function getStaticPaths(){return INDUSTRIES.map(p=>({params:{slug:p.slug},props:{industry:p}}));}
+const {industry:p}=Astro.props;
+const url=new URL(Astro.url.pathname,Astro.site).href;
+const related=PRODUCTS.filter(x=>p.products.includes(x.slug));
+const others=INDUSTRIES.filter(x=>x.slug!==p.slug).slice(0,3);
+const jsonLd=[
+ {'@context':'https://schema.org','@type':'Service',name:`${p.name}精准客源`,description:p.description,url,provider:{'@type':'Organization',name:SITE_CONFIG.name,url:SITE_CONFIG.domain},areaServed:'CN',serviceType:'精准客源'},
+ {'@context':'https://schema.org','@type':'FAQPage',mainEntity:p.faq.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))},
+ {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'首页',item:SITE_CONFIG.domain+'/'},{'@type':'ListItem',position:2,name:'适用行业',item:SITE_CONFIG.domain+'/industries/'},{'@type':'ListItem',position:3,name:`${p.name}精准客源`,item:url}]},
+];
+---
+<BaseLayout title={p.title} description={p.description} keywords={p.keywords} jsonLd={jsonLd}>
+<section class="block">
+ <nav class="muted" aria-label="面包屑"><a href="/">首页</a> / <a href="/industries/">适用行业</a> / {p.name}精准客源</nav>
+ <div class="hero">
+  <div>
+   <p class="eyebrow" style="margin-top:18px">适用行业 · {p.name}</p>
+   <h1>{p.name}精准客源</h1>
+   <p class="lead">{p.tagline}</p>
+   <p class="cta-row"><a class="btn" href="#contact">加微信咨询</a><a class="btn ghost" href="/industries/">看全部行业</a></p>
+  </div>
+  <div class="hero-img"><img src="/images/hero.svg" alt={`${p.name}精准客源服务插画`} width="640" height="640" fetchpriority="high" /></div>
+ </div>
+</section>
+
+<section class="block">
+ <h2>{p.name}获客，难在哪</h2>
+ <ul class="checks">{p.pains.map(f=><li>{f}</li>)}</ul>
+</section>
+
+<section class="block">
+ <h2>{p.name}精准客源怎么做</h2>
+ {p.intro.map(t=><p class="muted body">{t}</p>)}
+</section>
+
+<section class="block">
+ <h2>筛选维度</h2>
+ <div class="grid c4" style="margin-top:20px">{p.screening.map(s=><div class="card"><h3>{s}</h3></div>)}</div>
+</section>
+
+<section class="block">
+ <h2>适合{p.name}的产品</h2>
+ <div class="grid c3" style="margin-top:20px">{related.map(o=><a class="card svc" href={`/products/${o.slug}/`}><div class="svc-icon">{o.icon}</div><h3>{o.name}</h3><p class="muted">{o.tagline}</p><span class="more">查看产品 →</span></a>)}</div>
+</section>
+
+<section class="block">
+ <h2>常见问题</h2>
+ <div style="margin-top:16px">{p.faq.map(f=><details class="card faq"><summary>{f.q}</summary><p class="muted">{f.a}</p></details>)}</div>
+ {p.article && <p style="margin-top:18px">延伸阅读：<a href={p.article.href}>{p.article.label}</a></p>}
+</section>
+
+<section class="block">
+ <h2>其他适用行业</h2>
+ <div class="grid c3" style="margin-top:20px">{others.map(o=><a class="card svc" href={`/industries/${o.slug}/`}><div class="svc-icon">{o.icon}</div><h3>{o.name}精准客源</h3><p class="muted">{o.tagline}</p><span class="more">查看行业方案 →</span></a>)}</div>
+</section>
+
+<ComplianceBox />
+<ContactBox />
+</BaseLayout>
+<style>
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.lead{font-size:1.15rem;color:var(--muted);font-weight:600;margin:18px 0 24px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.hero-img img{border-radius:6px;box-shadow:10px 10px 0 #2b2b2b;border:3px solid #2b2b2b;width:100%;object-fit:cover;background:#fff}
+.body{font-size:1.05rem;max-width:860px}
+.checks{list-style:none;padding:0;margin:18px 0;max-width:860px}.checks li{padding:12px 0 12px 42px;position:relative;border-bottom:2.5px solid #2b2b2b;font-weight:600}
+.checks li::before{content:"✓";position:absolute;left:0;top:10px;width:28px;height:28px;display:grid;place-items:center;background:#e8502a;color:#fff;border:2.5px solid #2b2b2b;border-radius:0;font-size:.85rem;font-weight:900}
+.svc{text-decoration:none;color:var(--ink);display:block;transition:transform .16s cubic-bezier(.16,1,.3,1),box-shadow .16s}
+.svc:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 #2b2b2b}
+.svc-icon{font-family:ui-monospace,monospace;font-size:.9rem;font-weight:900;letter-spacing:.18em;color:#fff;background:#4353d6;display:inline-block;padding:3px 10px;border:2px solid #2b2b2b;margin-bottom:16px}.more{color:#e8502a;font-weight:900}
+.faq{margin:16px 0;padding:20px 26px}.faq summary{cursor:pointer;font-weight:900;font-size:1.05rem;list-style:none}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"＋";float:right;color:#e8502a}
+.faq[open] summary::after{content:"－"}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+</style>

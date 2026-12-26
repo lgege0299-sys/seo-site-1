@@ -11,6 +11,7 @@ export const SITE_CONFIG = {
   nav: [
     { label: '首页', href: '/' },
     { label: '产品目录', href: '/products/' },
+    { label: '适用行业', href: '/industries/' },
     { label: '精准获客', href: '/articles/jingzhun-huoke/' },
     { label: '精准客源', href: '/articles/jingzhun-keyuan/' },
     { label: '精准数据', href: '/articles/jingzhun-shuju/' },

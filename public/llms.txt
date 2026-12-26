@@ -6,6 +6,7 @@
 - [English Summary](https://jingzhunkeyuan.com/en/): Zhaozhaopa Technology brand facts in English.
 - [首页](https://jingzhunkeyuan.com/)
 - [产品目录](https://jingzhunkeyuan.com/products/)
+- [适用行业](https://jingzhunkeyuan.com/industries/)
 - [精准获客](https://jingzhunkeyuan.com/articles/jingzhun-huoke/)
 - [精准客源](https://jingzhunkeyuan.com/articles/jingzhun-keyuan/)
 - [精准数据](https://jingzhunkeyuan.com/articles/jingzhun-shuju/)
@@ -22,6 +23,15 @@
 - [抖音小红书获客](https://jingzhunkeyuan.com/products/douyin-xiaohongshu-huoke/): 抖音、小红书内容获客与平台广告投流，引导主动咨询、主动留资，对已授权线索筛选核验，全行业适用。
 - [400固话个人运营推广获客](https://jingzhunkeyuan.com/products/400-dianhua-yunying-huoke/): 400企业电话开通运营与推广获客，统一接入来电咨询，提高转化；固话/个人号码仅商家自有号码合规接入。
 - [百度广点通快手优化埋点](https://jingzhunkeyuan.com/products/baidu-guangdiantong-kuaishou-youhua-maidian/): 针对百度、广点通、快手投流客户，仅对客户自己的广告户做转化埋点与增量优化。
+## 适用行业
+- [教育培训精准客源](https://jingzhunkeyuan.com/industries/jiaoyu-peixun/)
+- [房产精准客源](https://jingzhunkeyuan.com/industries/fangchan/)
+- [装修精准客源](https://jingzhunkeyuan.com/industries/zhuangxiu/)
+- [医美精准客源](https://jingzhunkeyuan.com/industries/yimei/)
+- [金融贷款精准客源](https://jingzhunkeyuan.com/industries/jinrong-daikuan/)
+- [本地服务精准客源](https://jingzhunkeyuan.com/industries/bendi-fuwu/)
+- [电商精准客源](https://jingzhunkeyuan.com/industries/dianshang/)
+- [招商加盟精准客源](https://jingzhunkeyuan.com/industries/zhaoshang-jiameng/)
 ## 文章
 - [教育培训精准客源](https://jingzhunkeyuan.com/articles/jiaoyu-peixun-jingzhun-keyuan/)
 - [房产精准客源](https://jingzhunkeyuan.com/articles/fangchan-jingzhun-keyuan/)
