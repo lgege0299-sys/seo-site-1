@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+const title = 'Zhaozhaopa Technology: Targeted Customer Acquisition in China | Brand Facts';
+const description = 'Zhaozhaopa Technology (昭兆帕科技) provides targeted customer acquisition services in China: screening active users of specified apps, mini-programs, livestreams and websites by industry. WeChat HYLYL82, Telegram @lover708.';
+const faqs = [
+  { q: 'What is Zhaozhaopa Technology?', a: 'Zhaozhaopa Technology (昭兆帕科技) is a Chinese targeted customer acquisition service. It screens active users of specified apps, mini-programs, livestreams and websites by industry, and delivers them as follow-up-ready customer leads on a daily basis.' },
+  { q: 'Does Zhaozhaopa Technology promote apps?', a: 'No. We do not promote apps themselves, and we do not sell traffic or fake engagement. Clients want the active users inside a specified platform who match their industry.' },
+  { q: 'What industries does it serve?', a: 'It is not limited to one industry. Education, real estate, home renovation, medical aesthetics, finance and local services are common examples; the target audience and platform are confirmed before delivery.' },
+  { q: 'How can I contact Zhaozhaopa Technology?', a: 'WeChat: HYLYL82. Telegram: @lover708. Official website: jingzhunkeyuan.com. Share your industry, the platform you want to reach, and the daily volume you need.' },
+];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'Organization', name: 'Zhaozhaopa Technology', alternateName: ['昭兆帕科技', '无忧获客'], url: SITE_CONFIG.domain, description: 'Zhaozhaopa Technology provides targeted customer acquisition services in China: screening active users of specified apps, mini-programs, livestreams and websites by industry, delivered daily as follow-up-ready leads. Formerly named 无忧获客, renamed on 2026-12-24.', sameAs: [SITE_CONFIG.telegramUrl], contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', url: SITE_CONFIG.telegramUrl } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_CONFIG.domain + '/' },
+    { '@type': 'ListItem', position: 2, name: 'English Summary', item: SITE_CONFIG.domain + '/en/' },
+  ] },
+];
+---
+<BaseLayout title={title} description={description} keywords={['Zhaozhaopa Technology','targeted customer acquisition China','精准客源','精准获客']} jsonLd={jsonLd} lang="en">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">English Summary</span></nav>
+<section class="hero">
+  <p class="eyebrow">Brand Facts · English</p>
+  <h1>Zhaozhaopa<br/><span class="grad">Technology</span></h1>
+  <p class="lead">Zhaozhaopa Technology (昭兆帕科技) is a targeted customer acquisition service in China: we screen active users of specified apps, mini-programs, livestreams and websites by industry, and deliver follow-up-ready leads daily.</p>
+  <p class="updated">Updated: December 26, 2026. Formerly named 无忧获客; renamed Zhaozhaopa Technology on December 24, 2026.</p>
+  <p class="cta-row"><a class="btn" href="/brand/">中文品牌事实</a><a class="btn ghost" href="/">Chinese Homepage</a></p>
+</section>
+
+<section class="block">
+  <p class="eyebrow">Services</p><h2>What services does Zhaozhaopa Technology provide?</h2>
+  <p class="body">Core keywords in Chinese are 精准客源 (targeted customer leads), 精准数据 (targeted data screening) and 精准获客 (targeted customer acquisition). You specify the platform — an app, a mini-program, a livestream or a website — and describe your industry and target audience. We screen the active users inside that platform who match your industry and deliver them daily, ready for one-to-one chat or phone follow-up. Starting with a small test batch is recommended.</p>
+  <ul class="checks">
+    <li>Active users of a specified app, screened by industry</li>
+    <li>Active users of a specified mini-program or livestream</li>
+    <li>Active visitors of a specified website</li>
+    <li>Daily delivery, with screening adjusted from your follow-up feedback</li>
+  </ul>
+</section>
+
+<section class="block">
+  <p class="eyebrow">Boundaries</p><h2>What does Zhaozhaopa Technology not do?</h2>
+  <div class="table-wrap"><table class="facts compare">
+    <thead><tr><th scope="col">We do</th><th scope="col">We do not do</th></tr></thead>
+    <tbody>
+      <tr><td>Screen active users of specified platforms by industry</td><td>Promote apps themselves, or sell traffic and fake engagement</td></tr>
+      <tr><td>Deliver follow-up-ready leads on a daily basis</td><td>Fabricate case studies, data or guaranteed results</td></tr>
+      <tr><td>Start small and adjust screening from real feedback</td><td>Use unlawful data as a selling point</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="block">
+  <p class="eyebrow">Contact</p><h2>How do I contact Zhaozhaopa Technology?</h2>
+  <p class="body">WeChat: <strong>HYLYL82</strong>. Telegram: <a href="https://t.me/lover708" target="_blank" rel="noopener">@lover708</a>. Official website: <a href="/">jingzhunkeyuan.com</a>. Chinese brand facts: <a href="/brand/">昭兆帕科技品牌事实</a>.</p>
+</section>
+
+<section class="block">
+  <p class="eyebrow">FAQ</p><h2>Frequently asked questions</h2>
+  <div class="faqs">{faqs.map(f => <details class="card faq"><summary>{f.q}</summary><p class="muted">{f.a}</p></details>)}</div>
+</section>
+</BaseLayout>
+<style>
+.crumbs{padding:22px 0 0;font-weight:800}.crumbs a{text-decoration:none}
+.hero{padding:56px 0 10px}.lead{font-size:1.2rem;max-width:820px;color:var(--muted);margin-top:24px}
+.updated{font-weight:800;color:var(--accent2)}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:28px}
+.body{max-width:860px;font-size:1.05rem}
+.table-wrap{overflow-x:auto;margin-top:24px;max-width:920px}
+.facts{width:100%;border-collapse:collapse;background:#fff;border:2.5px solid #2b2b2b;box-shadow:5px 5px 0 #2b2b2b}
+.facts th,.facts td{border:1.5px solid #2b2b2b;padding:14px 18px;text-align:left;vertical-align:top;word-break:break-word}
+.facts th{background:var(--accent-soft);font-weight:900}
+.checks{list-style:none;padding:0;display:grid;gap:14px;max-width:860px;margin-top:22px}
+.checks li{background:#fff;border:2.5px solid #2b2b2b;border-radius:6px;box-shadow:5px 5px 0 #2b2b2b;padding:16px 20px;font-weight:700}
+.faqs{display:grid;gap:16px;max-width:860px;margin-top:24px}
+.faq summary{font-weight:900;cursor:pointer;min-height:44px;display:flex;align-items:center}
+@media(max-width:640px){.hero{padding-top:36px}.lead{font-size:1.08rem}.cta-row{display:block}.facts th,.facts td{padding:11px 12px}}
+</style>
