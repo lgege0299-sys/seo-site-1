@@ -8,6 +8,7 @@
 - [精准客源](https://jingzhunkeyuan.com/articles/jingzhun-keyuan/)
 - [精准数据](https://jingzhunkeyuan.com/articles/jingzhun-shuju/)
 - [专题文章](https://jingzhunkeyuan.com/articles/)
+- [关于我们](https://jingzhunkeyuan.com/about/)
 ## 产品
 - [指定App活跃用户](https://jingzhunkeyuan.com/products/app-huoyue-yonghu/)
 - [小程序活跃用户](https://jingzhunkeyuan.com/products/xiaochengxu-huoyue-yonghu/)

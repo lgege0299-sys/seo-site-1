@@ -15,6 +15,7 @@ export const SITE_CONFIG = {
     { label: '精准客源', href: '/articles/jingzhun-keyuan/' },
     { label: '精准数据', href: '/articles/jingzhun-shuju/' },
     { label: '文章', href: '/articles/' },
+    { label: '关于我们', href: '/about/' },
     { label: '联系我们', href: '/#contact' },
   ],
 };

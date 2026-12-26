@@ -10,6 +10,7 @@ const searchIndex = [
   { t: '产品目录', d: '指定App 小程序 直播间 网站活跃用户 精聊客源 电销名单', u: '/products/', k: '页面' },
   ...PRODUCTS.map(p => ({ t: p.name, d: p.tagline + ' ' + p.keywords.join(' '), u: `/products/${p.slug}/`, k: '产品' })),
   ...articles.map(a => ({ t: a.data.title, d: a.data.description + ' ' + (a.data.keywords || []).join(' '), u: `/articles/${a.slug}/`, k: '文章' })),
+  { t: '关于我们 · 昭兆帕科技', d: '昭兆帕科技 精准客源 精准数据 精准获客 精聊客源 公司介绍', u: '/about/', k: '页面' },
   { t: '联系我们 · 微信 HYLYL82', d: '微信 HYLYL82 Telegram @lover708 咨询客源', u: '/#contact', k: '联系' },
 ];
 ---
