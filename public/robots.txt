@@ -25,4 +25,10 @@ Allow: /
 User-agent: Baiduspider
 Allow: /
 
+User-agent: Meta-WebIndexer
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
 Sitemap: https://jingzhunkeyuan.com/sitemap-index.xml
