@@ -7,11 +7,12 @@ for (const f of readdirSync('./src/content/articles')) {
   const m = t.match(/updatedDate:\s*([0-9-]+)/) || t.match(/pubDate:\s*([0-9-]+)/);
   if (m) lastmod['/articles/' + f.replace(/\.md$/, '') + '/'] = m[1];
 }
+const latest = Object.values(lastmod).sort().pop();
 export default defineConfig({
   site: 'https://jingzhunkeyuan.com',
   integrations: [sitemap({ serialize(item) {
     const path = new URL(item.url).pathname;
-    if (lastmod[path]) item.lastmod = lastmod[path];
+    item.lastmod = lastmod[path] || latest;
     return item;
   } })],
   trailingSlash: 'always',

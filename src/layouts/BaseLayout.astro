@@ -12,11 +12,11 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
 <head>
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title><meta name="description" content={description} />{keywords && <meta name="keywords" content={keywords.join(',')} />}
-<link rel="canonical" href={canonical} /><link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="canonical" href={canonical} /><link rel="alternate" hreflang="zh-Hans" href={canonical} /><link rel="alternate" hreflang="x-default" href={canonical} /><link rel="sitemap" href="/sitemap-index.xml" />
 <meta property="og:type" content={ogType} /><meta property="og:url" content={canonical} />
 <meta property="og:title" content={title} /><meta property="og:description" content={description} />
 <meta property="og:site_name" content={SITE_CONFIG.name} /><meta property="og:locale" content={SITE_CONFIG.locale} />
-<meta property="og:image" content={ogImage} /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={ogImage} />
+<meta property="og:image" content={ogImage} /><meta property="og:image:alt" content="昭兆帕科技 · 精准客源 精准数据 精准获客" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={ogImage} />
 <meta name="robots" content={noindex ? "noindex,follow" : "index,follow"} /><link rel="icon" type="image/svg+xml" href="/favicon.svg" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/site.webmanifest" /><link rel="dns-prefetch" href="https://t.me" />
 <meta name="theme-color" content={SITE_CONFIG.themeColor} />
 {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
