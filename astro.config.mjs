@@ -12,7 +12,7 @@ export default defineConfig({
   site: 'https://jingzhunkeyuan.com',
   integrations: [sitemap({ serialize(item) {
     const path = new URL(item.url).pathname;
-    item.lastmod = lastmod[path] || latest;
+    if (lastmod[path]) item.lastmod = lastmod[path]; else delete item.lastmod;
     return item;
   } })],
   trailingSlash: 'always',

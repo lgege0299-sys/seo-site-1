@@ -9,7 +9,7 @@ export function getStaticPaths(){return INDUSTRIES.map(p=>({params:{slug:p.slug}
 const {industry:p}=Astro.props;
 const url=new URL(Astro.url.pathname,Astro.site).href;
 const related=PRODUCTS.filter(x=>p.products.includes(x.slug));
-const others=INDUSTRIES.filter(x=>x.slug!==p.slug).slice(0,3);
+const idx=INDUSTRIES.findIndex(x=>x.slug===p.slug);const others=[1,2,3].map(n=>INDUSTRIES[(idx+n)%INDUSTRIES.length]);
 const jsonLd=[
  {'@context':'https://schema.org','@type':'Service',name:`${p.name}精准客源`,description:p.description,url,provider:{'@type':'Organization',name:SITE_CONFIG.name,url:SITE_CONFIG.domain},areaServed:'CN',serviceType:'精准客源'},
  {'@context':'https://schema.org','@type':'FAQPage',mainEntity:p.faq.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))},
@@ -26,7 +26,7 @@ const jsonLd=[
    <p class="lead">{p.tagline}</p>
    <p class="cta-row"><a class="btn" href="#contact">加微信咨询</a><a class="btn ghost" href="/industries/">看全部行业</a></p>
   </div>
-  <div class="hero-img"><img src="/images/hero.svg" alt={`${p.name}精准客源服务插画`} width="640" height="640" fetchpriority="high" /></div>
+  <div class="hero-panel" aria-label={`${p.name}筛选维度`}><p class="panel-eyebrow">筛选维度 · {p.icon}</p><ul>{p.screening.map(s=><li>{s}</li>)}</ul><p class="panel-note">主动咨询 · 授权留资 · 意向核验</p></div>
  </div>
 </section>
 
@@ -51,6 +51,12 @@ const jsonLd=[
 </section>
 
 <section class="block">
+ <h2>开始{p.name}精准获客前，先确认这三件事</h2>
+ <ol class="checks">{p.screening.slice(0,3).map(s=><li>你的{s}口径是什么，先定准再筛选，避免人群不对口。</li>)}</ol>
+ <p class="muted body">口径确认后先小额试单，验证咨询对口程度与跟进转化，再按承接能力加量；反馈会用来调整下一批的筛选维度。</p>
+</section>
+
+<section class="block">
  <h2>常见问题</h2>
  <div style="margin-top:16px">{p.faq.map(f=><details class="card faq"><summary>{f.q}</summary><p class="muted">{f.a}</p></details>)}</div>
  {p.article && <p style="margin-top:18px">延伸阅读：<a href={p.article.href}>{p.article.label}</a></p>}
@@ -68,7 +74,7 @@ const jsonLd=[
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
 .lead{font-size:1.15rem;color:var(--muted);font-weight:600;margin:18px 0 24px}
 .cta-row{display:flex;gap:14px;flex-wrap:wrap}
-.hero-img img{border-radius:6px;box-shadow:10px 10px 0 #2b2b2b;border:3px solid #2b2b2b;width:100%;object-fit:cover;background:#fff}
+.hero-panel{border-radius:6px;box-shadow:10px 10px 0 #2b2b2b;border:3px solid #2b2b2b;background:#fff;padding:28px}.panel-eyebrow{font-family:ui-monospace,monospace;font-weight:900;letter-spacing:.18em;color:#4353d6}.hero-panel ul{list-style:none;padding:0;margin:18px 0}.hero-panel li{font-size:1.15rem;font-weight:800;padding:12px 0;border-bottom:2.5px solid #2b2b2b}.panel-note{color:#e8502a;font-weight:900}
 .body{font-size:1.05rem;max-width:860px}
 .checks{list-style:none;padding:0;margin:18px 0;max-width:860px}.checks li{padding:12px 0 12px 42px;position:relative;border-bottom:2.5px solid #2b2b2b;font-weight:600}
 .checks li::before{content:"✓";position:absolute;left:0;top:10px;width:28px;height:28px;display:grid;place-items:center;background:#e8502a;color:#fff;border:2.5px solid #2b2b2b;border-radius:0;font-size:.85rem;font-weight:900}
