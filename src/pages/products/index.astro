@@ -4,12 +4,23 @@ import ContactBox from '../../components/ContactBox.astro';
 import ComplianceBox from '../../components/ComplianceBox.astro';
 import { SITE_CONFIG } from '../../config/site';
 import { PRODUCTS } from '../../data/products';
+import { INDUSTRIES } from '../../data/industries';
+const faqs=[
+ {q:'精准客源怎么收费？',a:'按行业、指定平台、人群筛选维度和每批交付量定价，没有一口价。先说明你的行业与目标人群，我们确认筛选口径后报价；建议先小额试单验证沟通质量与意向比例，确认对口再加量，退款条款合作前书面确认。'},
+ {q:'精准客源按什么交付，多久能开始？',a:'按你指定的 App、小程序、直播间或网站，以及行业、地域、活跃行为等筛选条件，以内容与投放触达活跃用户，筛选主动咨询、授权留资人群并核验意向后按节奏交付。确认需求与筛选口径后即可排期，具体节奏合作前确认。'},
+ {q:'线索来源合规吗？',a:'合规。只做平台广告、内容获客与用户主动咨询等合规渠道，筛选授权留资人群并核验意向；不做个人信息买卖，不提供未经授权的线索，不抓取平台用户数据，不匹配手机号。'},
+ {q:'精准数据怎么保证不跑偏？',a:'先定行业、地域、活跃行为等筛选维度，再小批验证沟通反馈，口径对了再放量。判断标准是真实、活跃、与行业对口，详见精准数据专题。'},
+ {q:'可以先试单吗？效果不好怎么办？',a:'可以先小额试单。试单看三件事：人群是否对口、能否直接沟通、意向比例如何；反馈后我们调整筛选维度。退款与补量条款合作前书面确认，不口头承诺效果。'},
+ {q:'精聊客源和合规线索筛选与跟进怎么选？',a:'团队能一对一深聊、客单价高，选精聊客源（已授权、已沟通确认意向的线索）；团队有成熟电话跟进排班、需要稳定交付节奏，选合规线索筛选与跟进。两者也可以组合：先筛选核验，再把高意向客户转精聊跟进。'},
+ {q:'不限行业吗？我的行业不在列表里怎么办？',a:'不限行业。适用行业页列了教育培训、房产、装修、医美、律所案源、口腔等 20 个重点行业；不在列表里也可以加微信 HYLYL82 或 Telegram @lover708 说明目标人群，我们确认筛选方式。'},
+];
 const jsonLd=[
- {'@context':'https://schema.org','@type':'ItemList',name:'产品目录',itemListElement:PRODUCTS.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.name,url:`${SITE_CONFIG.domain}/products/${p.slug}/`}))},
+ {'@context':'https://schema.org','@type':'ItemList',name:'产品目录',numberOfItems:PRODUCTS.length,itemListElement:PRODUCTS.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.name,url:`${SITE_CONFIG.domain}/products/${p.slug}/`}))},
+ {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))},
  {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'首页',item:SITE_CONFIG.domain+'/'},{'@type':'ListItem',position:2,name:'产品目录',item:SITE_CONFIG.domain+'/products/'}]},
 ];
 ---
-<BaseLayout title="产品目录：精准获客与精准客源产品 | 昭兆帕科技" description="昭兆帕科技合规精准获客产品目录：指定App活跃用户、小程序活跃用户、直播间活跃用户、网站活跃用户、合规线索筛选与跟进、精聊客源。通过内容与投放触达活跃用户，筛选授权留资人群。" keywords={['产品目录','精准客源','精准获客','精准数据']} jsonLd={jsonLd}>
+<BaseLayout title="产品目录：精准获客与精准客源产品 | 昭兆帕科技" description="昭兆帕科技合规精准获客产品目录：指定App活跃用户、小程序活跃用户、直播间活跃用户、网站活跃用户、合规线索筛选与跟进、精聊客源、抖音小红书获客、400固话个人运营推广获客、百度广点通快手优化埋点。筛选授权留资人群，意向核验后交付。" keywords={['产品目录','精准客源','精准获客','精准数据','精聊客源']} jsonLd={jsonLd}>
 <section class="block">
  <nav class="muted" aria-label="面包屑"><a href="/">首页</a> / 产品目录</nav>
  <p class="eyebrow" style="margin-top:18px">产品目录</p>
@@ -20,15 +31,30 @@ const jsonLd=[
  </div>
 </section>
 <section class="block">
+ <h2>按你的情况选产品</h2>
+ <div class="grid c2" style="margin-top:20px">
+  <div class="card"><h3>客户在某个平台里</h3><p class="muted">你指定 <a href="/products/app-huoyue-yonghu/">App</a>、<a href="/products/xiaochengxu-huoyue-yonghu/">小程序</a>、<a href="/products/zhibojian-huoyue-yonghu/">直播间</a> 或 <a href="/products/wangzhan-huoyue-yonghu/">网站</a>，我们以内容与投放触达里面正在活跃的用户，筛选授权留资人群。</p></div>
+  <div class="card"><h3>靠一对一沟通成交</h3><p class="muted">选 <a href="/products/jingliao-keyuan/">精聊客源</a>：已授权、已沟通确认需求、预算与时间节点，能直接聊。</p></div>
+  <div class="card"><h3>有电话跟进团队</h3><p class="muted">选 <a href="/products/dianxiao-mingdan-rigong/">合规线索筛选与跟进</a>，按节奏交付可电话跟进的线索；来电承接选 <a href="/products/400-dianhua-yunying-huoke/">400固话个人运营推广获客</a>。</p></div>
+  <div class="card"><h3>已经在投流，想做增量</h3><p class="muted">短视频图文选 <a href="/products/douyin-xiaohongshu-huoke/">抖音小红书获客</a>；百度、广点通、快手在投的选 <a href="/products/baidu-guangdiantong-kuaishou-youhua-maidian/">优化埋点</a>，只对你自己的广告户。</p></div>
+ </div>
+</section>
+<section class="block">
  <h2>按行业场景选精准客源</h2>
- <p class="muted">教育培训按课程人群和年龄段筛选，房产按城市、区域和购房意向筛选，装修按交房节点和户型筛选，医美按项目和到店半径筛选，贷款金融按资质和需求筛选。行业不同，筛选维度不同，核心都是先用精准数据把人群圈准，再用精聊客源把沟通做深。</p>
- <div class="link-chips"><span class="label">按行业看方案</span><a class="chip-link" href="/industries/jiaoyu-peixun/">教育培训精准客源</a><a class="chip-link" href="/industries/fangchan/">房产精准客源</a><a class="chip-link" href="/industries/zhuangxiu/">装修精准客源</a><a class="chip-link" href="/industries/yimei/">医美精准客源</a><a class="chip-link all" href="/industries/">全部适用行业 →</a></div>
- <h2>精聊客源和合规线索筛选与跟进怎么选</h2>
- <p class="muted">团队能一对一深聊、客单价高，选精聊客源（已授权、已沟通确认意向的线索）；团队有成熟电话跟进排班、需要稳定交付节奏，选合规线索筛选与跟进。两者也可以组合：先做线索筛选与意向核验，再把高意向客户转精聊跟进。详见<a href="/articles/jingliao-keyuan-he-dianxiao-mingdan-qubie/">精聊客源和合规线索筛选有什么区别</a>。</p>
- <h2>常见问题</h2>
- <h3>精准客源按什么交付？</h3><p class="muted">按你指定的平台、行业和筛选条件，以内容与投放触达活跃用户，筛选授权留资人群后按节奏交付，交付前先确认人群口径。</p>
- <h3>线索来源合规吗？</h3><p class="muted">合规。只做平台广告、内容获客与用户主动咨询等合规渠道，不做个人信息买卖，不提供未经授权的线索。</p>
- <h3>精准数据怎么保证不跑偏？</h3><p class="muted">先定行业、地域、活跃行为等筛选维度，再小批验证沟通反馈，口径对了再放量。</p>
+ <p class="muted">教育培训按课程人群和年龄段筛选，房产按城市、区域和购房意向筛选，装修按交房节点和户型筛选，医美按项目和到店半径筛选，律所按案件类型和城市筛选，口腔、试管、减肥、留学、移民等不限地区。行业不同，筛选维度不同，核心都是先用精准数据把人群圈准，再用精聊客源把沟通做深。</p>
+ <div class="link-chips"><span class="label">全部适用行业</span>{INDUSTRIES.map(i=><a class="chip-link" href={`/industries/${i.slug}/`}>{i.name}精准客源</a>)}<a class="chip-link all" href="/industries/">行业目录 →</a></div>
+ <h2>合作流程</h2>
+ <div class="grid c4" style="margin-top:20px">
+  <div class="card step"><span>1</span><h3>说明需求</h3><p class="muted">行业、指定平台、目标人群与每批的量。</p></div>
+  <div class="card step"><span>2</span><h3>确认筛选与报价</h3><p class="muted">确认对口人群特征、交付方式与条款。</p></div>
+  <div class="card step"><span>3</span><h3>小额试单</h3><p class="muted">先小批验证沟通质量与意向比例。</p></div>
+  <div class="card step"><span>4</span><h3>加量与调整</h3><p class="muted">反馈效果后调整筛选，稳定交付。</p></div>
+ </div>
+ <p class="muted" style="margin-top:18px">先看懂再投入：<a href="/articles/jingzhun-huoke/">精准获客怎么做</a>、<a href="/articles/jingzhun-keyuan/">精准客源是什么</a>、<a href="/articles/jingzhun-shuju/">精准数据怎么判断</a>、<a href="/articles/jingliao-keyuan-he-dianxiao-mingdan-qubie/">精聊客源和合规线索筛选有什么区别</a>。</p>
+</section>
+<section class="block">
+ <p class="eyebrow">常见问题</p><h2>选产品前，常被问到的</h2>
+ <div style="margin-top:20px">{faqs.map(f=><details class="card faq"><summary>{f.q}</summary><p class="muted">{f.a}</p></details>)}</div>
 </section>
 <ComplianceBox />
 <ContactBox />
@@ -37,4 +63,8 @@ const jsonLd=[
 .svc{text-decoration:none;color:var(--ink);display:block;transition:transform .16s cubic-bezier(.16,1,.3,1),box-shadow .16s}
 .svc:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 #2b2b2b}
 .svc-icon{font-family:ui-monospace,monospace;font-size:.9rem;font-weight:900;letter-spacing:.18em;color:#fff;background:#4353d6;display:inline-block;padding:3px 10px;border:2px solid #2b2b2b;margin-bottom:16px}.more{color:#e8502a;font-weight:900}
-.svc h2{font-size:1.35rem}</style>
+.svc h2{font-size:1.35rem}
+.step span{display:grid;place-items:center;width:44px;height:44px;background:#f2c94c;color:#2b2b2b;border:2.5px solid #2b2b2b;box-shadow:4px 4px 0 #2b2b2b;font-weight:900;font-size:1.15rem;margin-bottom:14px}
+.faq{margin:16px 0;padding:20px 26px}.faq summary{cursor:pointer;font-weight:900;font-size:1.05rem;list-style:none;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"＋";color:#e8502a;font-weight:900}
+.faq[open] summary::after{content:"－"}</style>

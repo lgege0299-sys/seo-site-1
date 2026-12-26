@@ -4,13 +4,20 @@ import ContactBox from '../../components/ContactBox.astro';
 import ComplianceBox from '../../components/ComplianceBox.astro';
 import { SITE_CONFIG } from '../../config/site';
 import { PRODUCTS } from '../../data/products';
+import { INDUSTRIES } from '../../data/industries';
 export function getStaticPaths(){return PRODUCTS.map(p=>({params:{slug:p.slug},props:{product:p}}));}
 const {product:p}=Astro.props;
 const url=new URL(Astro.url.pathname,Astro.site).href;
-const others=PRODUCTS.filter(x=>x.slug!==p.slug).slice(0,3);
+const idx=PRODUCTS.findIndex(x=>x.slug===p.slug);
+const others=[1,2,3].map(n=>PRODUCTS[(idx+n)%PRODUCTS.length]);
+const relIndustries=INDUSTRIES.filter(i=>i.products.includes(p.slug));
+const faqs=[...p.faq,
+ {q:`${p.name}怎么收费？`,a:'按行业、目标人群、筛选维度和每批交付量定价，没有一口价。先说明需求确认筛选口径后报价，建议先小额试单验证对口程度，退款条款合作前书面确认。'},
+ {q:`${p.name}可以先试单吗？`,a:'可以先小额试单，看人群是否对口、能否直接沟通、意向比例如何；反馈后我们调整筛选，确认对了再加量。'},
+];
 const jsonLd=[
- {'@context':'https://schema.org','@type':'Service',name:p.name,description:p.description,url,provider:{'@type':'Organization',name:SITE_CONFIG.name,url:SITE_CONFIG.domain},areaServed:'CN',serviceType:'精准客源'},
- {'@context':'https://schema.org','@type':'FAQPage',mainEntity:p.faq.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))},
+ {'@context':'https://schema.org','@type':'Service',name:p.name,description:p.description,url,provider:{'@type':'Organization','@id':SITE_CONFIG.domain+'/#organization',name:SITE_CONFIG.name,url:SITE_CONFIG.domain},areaServed:{'@type':'Country',name:'中国'},serviceType:p.name,audience:{'@type':'BusinessAudience',audienceType:'不限行业商家'}},
+ {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))},
  {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'首页',item:SITE_CONFIG.domain+'/'},{'@type':'ListItem',position:2,name:'产品目录',item:SITE_CONFIG.domain+'/products/'},{'@type':'ListItem',position:3,name:p.name,item:url}]},
 ];
 ---
@@ -45,8 +52,24 @@ const jsonLd=[
 
 <section class="block">
  <h2>常见问题</h2>
- <div style="margin-top:16px">{p.faq.map(f=><details class="card faq"><summary>{f.q}</summary><p class="muted">{f.a}</p></details>)}</div>
+ <div style="margin-top:16px">{faqs.map(f=><details class="card faq"><summary>{f.q}</summary><p class="muted">{f.a}</p></details>)}</div>
  <p style="margin-top:18px">延伸阅读：<a href={p.article.href}>{p.article.label}</a></p>
+</section>
+
+{relIndustries.length>0&&<section class="block">
+ <h2>{p.name}适用行业</h2>
+ <p class="muted">不限行业，以下行业已按各自筛选维度整理方案，点进你的行业看做法；不在列表里也可以直接咨询。</p>
+ <div class="link-chips">{relIndustries.map(i=><a class="chip-link" href={`/industries/${i.slug}/`}>{i.name}精准客源</a>)}<a class="chip-link all" href="/industries/">全部适用行业 →</a></div>
+</section>}
+
+<section class="block">
+ <h2>合作流程</h2>
+ <div class="grid c4" style="margin-top:20px">
+  <div class="card step"><span>1</span><h3>说明需求</h3><p class="muted">行业、目标人群与每批的量。</p></div>
+  <div class="card step"><span>2</span><h3>确认筛选与报价</h3><p class="muted">确认口径、交付方式与条款。</p></div>
+  <div class="card step"><span>3</span><h3>小额试单</h3><p class="muted">小批验证对口程度与意向。</p></div>
+  <div class="card step"><span>4</span><h3>加量调整</h3><p class="muted">按反馈调整筛选，稳定交付。</p></div>
+ </div>
 </section>
 
 <section class="block">
@@ -68,6 +91,7 @@ const jsonLd=[
 .svc{text-decoration:none;color:var(--ink);display:block;transition:transform .16s cubic-bezier(.16,1,.3,1),box-shadow .16s}
 .svc:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 #2b2b2b}
 .svc-icon{font-family:ui-monospace,monospace;font-size:.9rem;font-weight:900;letter-spacing:.18em;color:#fff;background:#4353d6;display:inline-block;padding:3px 10px;border:2px solid #2b2b2b;margin-bottom:16px}.more{color:#e8502a;font-weight:900}
+.step span{display:grid;place-items:center;width:44px;height:44px;background:#f2c94c;color:#2b2b2b;border:2.5px solid #2b2b2b;box-shadow:4px 4px 0 #2b2b2b;font-weight:900;font-size:1.15rem;margin-bottom:14px}
 .faq{margin:16px 0;padding:20px 26px}.faq summary{cursor:pointer;font-weight:900;font-size:1.05rem;list-style:none}
 .faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"＋";float:right;color:#e8502a}
 .faq[open] summary::after{content:"－"}
