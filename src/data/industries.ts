@@ -214,7 +214,7 @@ export const INDUSTRIES: Industry[] = [
       { q: '怎么开始？', a: '加微信或 Telegram 说明案件类型、执业城市与承接量，先小额试单验证咨询质量，再加量。' },
     ],
     products: ['jingliao-keyuan', 'baidu-guangdiantong-kuaishou-youhua-maidian', '400-dianhua-yunying-huoke'],
-    article: { label: '精准获客怎么做：先定人群，再找对口的人', href: '/articles/jingzhun-huoke/' },
+    article: { label: '律所案源精准获客怎么做：刑事民事婚姻先分案由再核意向', href: '/articles/lvsuo-anyuan-jingzhun-huoke/' },
   },
   {
     slug: 'kouqiang',
@@ -237,7 +237,7 @@ export const INDUSTRIES: Industry[] = [
       { q: '怎么开始？', a: '加微信或 Telegram 说明项目、门店城市与承接量，先小额试单验证到诊质量，再加量。' },
     ],
     products: ['jingliao-keyuan', 'douyin-xiaohongshu-huoke', 'baidu-guangdiantong-kuaishou-youhua-maidian'],
-    article: { label: '医美精准客源怎么找：按项目和到店半径筛选人群', href: '/articles/yimei-jingzhun-keyuan/' },
+    article: { label: '口腔精准客源怎么筛选：种植正畸儿牙修复分项目核就诊意向', href: '/articles/kouqiang-jingzhun-keyuan/' },
   },
   {
     slug: 'baojianpin',
@@ -283,7 +283,7 @@ export const INDUSTRIES: Industry[] = [
       { q: '怎么开始？', a: '加微信或 Telegram 说明服务方向、年龄段与承接方式，先小额试单验证咨询质量，再加量。' },
     ],
     products: ['jingliao-keyuan', 'douyin-xiaohongshu-huoke', '400-dianhua-yunying-huoke'],
-    article: { label: '教育培训精准客源怎么找：按课程人群筛选活跃用户', href: '/articles/jiaoyu-peixun-jingzhun-keyuan/' },
+    article: { label: '亲子教育精准客源怎么筛选：厌学叛逆躺平先分问题类型', href: '/articles/qinzi-jiaoyu-jingzhun-keyuan/' },
   },
   {
     slug: 'shiguan',
@@ -306,7 +306,7 @@ export const INDUSTRIES: Industry[] = [
       { q: '怎么开始？', a: '加微信或 Telegram 说明机构资质、服务范围与承接城市，先小额试单验证咨询质量，再加量。' },
     ],
     products: ['jingliao-keyuan', 'douyin-xiaohongshu-huoke', 'baidu-guangdiantong-kuaishou-youhua-maidian'],
-    article: { label: '医美精准客源怎么找：按项目和到店半径筛选人群', href: '/articles/yimei-jingzhun-keyuan/' },
+    article: { label: '试管精准客源怎么找：按备孕阶段和就诊计划核咨询意向', href: '/articles/shiguan-jingzhun-keyuan/' },
   },
   {
     slug: 'jianfei',
@@ -398,7 +398,7 @@ export const INDUSTRIES: Industry[] = [
       { q: '怎么开始？', a: '加微信或 Telegram 说明主攻国家、类别与承接能力，先小额试单验证咨询质量，再加量。' },
     ],
     products: ['jingliao-keyuan', 'douyin-xiaohongshu-huoke', '400-dianhua-yunying-huoke'],
-    article: { label: '精准获客怎么做：先定人群，再找对口的人', href: '/articles/jingzhun-huoke/' },
+    article: { label: '移民精准客源怎么找：按目标国家和移民类别核家庭条件', href: '/articles/yimin-jingzhun-keyuan/' },
   },
   {
     slug: 'feicui',
