@@ -7,6 +7,8 @@ const year=new Date().getFullYear();
 <div><strong>{SITE_CONFIG.name}</strong><p>合规精准获客 · 精准客源 · 精准数据 · 用户授权 · 意向核验</p><p>微信：{SITE_CONFIG.wechat} · Telegram：<a href={SITE_CONFIG.telegramUrl} target="_blank" rel="noopener">{SITE_CONFIG.telegram}</a></p></div>
 <nav>{SITE_CONFIG.nav.map(n=><a href={n.href}>{n.label}</a>)}<a href="/brand/">品牌事实</a><a href="/en/">English</a><a href="/sitemap-index.xml">网站地图</a></nav>
 <nav class="products">{PRODUCTS.map(p=><a href={`/products/${p.slug}/`}>{p.name}</a>)}</nav>
+<p>运营主体：福建泉州市昭兆帕网络科技有限公司 · 福建省安溪县城厢镇土楼村宝德路40-1号 · 电话：<a href="tel:18030288281">18030288281</a></p>
+<nav><a href="/privacy/">隐私政策</a><a href="/terms/">服务条款与免责声明</a></nav>
 <p>© {year} {SITE_CONFIG.name} · jingzhunkeyuan.com</p>
 </div></footer>
 <style>

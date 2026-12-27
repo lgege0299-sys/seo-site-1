@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+const title='服务条款与免责声明 | 昭兆帕科技';
+const description='昭兆帕科技服务条款与免责声明：合规精准获客服务范围、合作方式、效果说明与责任边界。';
+const jsonLd={'@context':'https://schema.org','@type':'WebPage',name:title,description,url:SITE_CONFIG.domain+'/terms/',inLanguage:'zh-Hans'};
+---
+<BaseLayout title={title} description={description} keywords={['服务条款','免责声明','昭兆帕科技']} jsonLd={jsonLd}>
+<nav class="crumbs"><a href="/">首页</a> › <span aria-current="page">服务条款</span></nav>
+<section class="hero"><p class="eyebrow">服务条款</p><h1>服务条款与免责声明</h1><p class="lead">运营主体：福建泉州市昭兆帕网络科技有限公司。地址：福建省安溪县城厢镇土楼村宝德路40-1号。电话：18030288281。更新日期：2026-12-27。</p></section>
+<section class="block doc">
+<h2>一、服务范围</h2><p>我们提供合规精准获客服务：通过平台广告与内容触达指定 App、小程序、直播间与网站内的活跃用户，筛选主动咨询、授权留资的人群，做线索筛选与意向核验。我们不做个人信息买卖，不提供未经授权的线索，不抓取平台用户数据，也不推广 App 本身、不做刷量。</p>
+<h2>二、合作方式</h2><p>具体筛选维度、交付节奏、价格与退款条款以合作前双方书面（微信/合同）确认为准；本站页面内容为服务介绍，不构成要约。建议先小量试单验证匹配度，再决定是否加量。</p>
+<h2>三、效果说明</h2><p>获客效果受行业、城市、预算、跟进人力与话术等多因素影响。本站不承诺成交量、收入、疗效、成功率、获批结果或案件结果；文章中的方法与判断标准为经验分享，不构成对任何个案的保证。</p>
+<h2>四、客户责任</h2><p>客户应确保自身经营资质与宣传内容合法合规；对交付线索的使用应遵守个人信息保护相关法律法规，不得转售或用于与授权目的无关的用途。涉及医疗、金融、教育等特殊行业的，客户须自行确认其资质与广告合规。</p>
+<h2>五、免责声明</h2><p>本站文章为一般性信息分享，不构成法律、医疗、投资等专业意见。因第三方平台规则变化、不可抗力等原因导致的服务中断或效果波动，我们不承担超出已收服务费范围的赔偿责任，具体以双方约定为准。</p>
+<h2>六、知识产权与争议</h2><p>本站原创内容版权归福建泉州市昭兆帕网络科技有限公司所有，未经许可不得转载用于商业用途。争议应先友好协商，协商不成可向运营主体所在地有管辖权的人民法院提起诉讼。</p>
+</section>
+</BaseLayout>
+<style>.crumbs{padding:22px 0 0;font-weight:800}.hero{padding:44px 0 0}.lead{color:var(--muted);max-width:820px;margin-top:18px}.doc{max-width:860px}.doc h2{margin-top:34px}.doc p{color:var(--muted);line-height:1.9}</style>
