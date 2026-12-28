@@ -260,7 +260,7 @@ export const INDUSTRIES: Industry[] = [
       { q: '怎么开始？', a: '加微信或 Telegram 说明品类、资质与目标人群，先小额试单验证成交，再加量。' },
     ],
     products: ['jingliao-keyuan', 'douyin-xiaohongshu-huoke', 'zhibojian-huoyue-yonghu'],
-    article: { label: '精准获客怎么做：先定人群，再找对口的人', href: '/articles/jingzhun-huoke/' },
+    article: { label: '保健品精准客源怎么筛选：先分自用送礼和复购周期再核购买意向', href: '/articles/baojianpin-jingzhun-keyuan/' },
   },
   {
     slug: 'qinzi-jiaoyu',
@@ -329,7 +329,7 @@ export const INDUSTRIES: Industry[] = [
       { q: '怎么开始？', a: '加微信或 Telegram 说明服务方式、资质与承接能力，先小额试单验证咨询质量，再加量。' },
     ],
     products: ['jingliao-keyuan', 'douyin-xiaohongshu-huoke', 'zhibojian-huoyue-yonghu'],
-    article: { label: '医美精准客源怎么找：按项目和到店半径筛选人群', href: '/articles/yimei-jingzhun-keyuan/' },
+    article: { label: '减肥精准客源怎么找：按减重方式和坚持周期分开核咨询意向', href: '/articles/jianfei-jingzhun-keyuan/' },
   },
   {
     slug: 'liuxue',
@@ -352,7 +352,7 @@ export const INDUSTRIES: Industry[] = [
       { q: '怎么开始？', a: '加微信或 Telegram 说明主攻国家、阶段与承接能力，先小额试单验证咨询质量，再加量。' },
     ],
     products: ['jingliao-keyuan', 'douyin-xiaohongshu-huoke', '400-dianhua-yunying-huoke'],
-    article: { label: '教育培训精准客源怎么找：按课程人群筛选活跃用户', href: '/articles/jiaoyu-peixun-jingzhun-keyuan/' },
+    article: { label: '留学精准客源怎么筛选：按申请季和学历阶段核家庭决策进度', href: '/articles/liuxue-jingzhun-keyuan/' },
   },
   {
     slug: 'k12',
@@ -375,7 +375,7 @@ export const INDUSTRIES: Industry[] = [
       { q: '怎么开始？', a: '加微信或 Telegram 说明学段、科目与承接方式，先小额试单验证试听转化，再加量。' },
     ],
     products: ['jingliao-keyuan', 'douyin-xiaohongshu-huoke', 'xiaochengxu-huoyue-yonghu'],
-    article: { label: '教育培训精准客源怎么找：按课程人群筛选活跃用户', href: '/articles/jiaoyu-peixun-jingzhun-keyuan/' },
+    article: { label: 'K12精准客源怎么找：按学段科目和试听时间筛选家长意向', href: '/articles/k12-jingzhun-keyuan/' },
   },
   {
     slug: 'yimin',
@@ -467,6 +467,6 @@ export const INDUSTRIES: Industry[] = [
       { q: '怎么开始？', a: '加微信或 Telegram 说明机构资质、方向与承接城市，先小额试单验证咨询质量，再加量。' },
     ],
     products: ['jingliao-keyuan', 'douyin-xiaohongshu-huoke', 'baidu-guangdiantong-kuaishou-youhua-maidian'],
-    article: { label: '精准获客怎么做：先定人群，再找对口的人', href: '/articles/jingzhun-huoke/' },
+    article: { label: '小病种精准客源怎么筛选：先分病种方向和就诊阶段再核咨询意向', href: '/articles/xiaobingzhong-jingzhun-keyuan/' },
   },
 ];
