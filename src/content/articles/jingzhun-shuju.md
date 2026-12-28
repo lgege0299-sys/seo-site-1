@@ -5,6 +5,8 @@ pubDate: 2026-12-25
 updatedDate: 2026-12-26
 keywords: ["精准数据", "精准客源", "客源质量"]
 author: "昭兆帕科技"
+image: "/images/articles/jingzhun-shuju.webp"
+imageAlt: "精准数据精准客源质量配图"
 ---
 
 同样叫客源，质量可以差很多。差距不在线索数量，而在背后的**精准数据**：数据是否真实、人群是否活跃、特征是否与你的行业对口。判断一份数据靠不靠谱，可以看三个指标。
