@@ -59,6 +59,16 @@ const jsonLd=[
 </section>}
 
 <section class="block">
+ <h2>{p.name}对比与承接流程表：3步判断适不适合</h2>
+ <table><thead><tr><th>环节</th><th>看什么</th><th>判断标准</th></tr></thead><tbody>
+ <tr><td>第1步 定人群</td><td>{p.seoFocus}</td><td>行业与人群口径写清</td></tr>
+ <tr><td>第2步 核意向</td><td>是否主动咨询、授权留资</td><td>需求、时间、预算三项核验，不买未经授权名单</td></tr>
+ <tr><td>第3步 试单</td><td>小批沟通对口程度</td><td>先小额试单，再按承接能力加量</td></tr>
+ <tr><td>报价判断</td><td>筛选维度、地域与每批交付量</td><td>按维度报价，退款条款书面确认，不编一口价、不承诺效果</td></tr>
+ </tbody></table>
+</section>
+
+<section class="block">
  <h2>常见问题</h2>
  <div style="margin-top:16px">{faqs.map(f=><details class="card faq"><summary>{f.q}</summary><p class="muted">{f.a}</p></details>)}</div>
  <p style="margin-top:18px">延伸阅读：{reading.map((a,i)=><>{i>0?'；':''}<a href={a.href}>{a.label}</a></>)}</p>
