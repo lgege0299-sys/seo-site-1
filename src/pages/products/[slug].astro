@@ -12,7 +12,7 @@ const idx=PRODUCTS.findIndex(x=>x.slug===p.slug);
 const others=[1,2,3].map(n=>PRODUCTS[(idx+n)%PRODUCTS.length]);
 const relIndustries=INDUSTRIES.filter(i=>i.products.includes(p.slug));
 const reading=p.articles?.length?[...p.articles,p.article]:[p.article];
-const faqs=[...p.faq,{q:`${p.name}怎么用精准数据筛选？`,a:`先定${p.seoFocus||'行业、人群与意向'}等维度，再筛选主动咨询、授权留资并核验意向的人群；小额试单反馈对口程度后，再调整筛选口径加量。`},
+const faqs=[...p.faq,{q:`${p.name}多少钱，哪家好、靠谱吗？`,a:`按行业、目标人群、筛选维度和每批交付量报价，没有一口价。靠谱的判断标准是合规渠道、授权留资、意向核验和先小额试单，退款条款合作前书面确认；不承诺效果、不编价格。`},{q:`用${p.name}拓客找客户，销售线索怎么筛？`,a:`先定${p.seoFocus||'行业与人群'}，再以合规内容与投放触达，筛选主动咨询、授权留资的销售线索并核验意向，避免未经授权的名单。`},{q:`${p.name}怎么用精准数据筛选？`,a:`先定${p.seoFocus||'行业、人群与意向'}等维度，再筛选主动咨询、授权留资并核验意向的人群；小额试单反馈对口程度后，再调整筛选口径加量。`},
  {q:`${p.name}怎么收费？`,a:'按行业、目标人群、筛选维度和每批交付量定价，没有一口价。先说明需求确认筛选口径后报价，建议先小额试单验证对口程度，退款条款合作前书面确认。'},
  {q:`${p.name}可以先试单吗？`,a:'可以先小额试单，看人群是否对口、能否直接沟通、意向比例如何；反馈后我们调整筛选，确认对了再加量。'},
 ];
