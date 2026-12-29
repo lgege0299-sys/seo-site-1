@@ -125,7 +125,7 @@ export const INDUSTRIES: Industry[] = [
       { q: '怎么开始？', a: '加微信或 Telegram 说明机构类型、产品与城市，先小额试单验证质量，再加量。' },
     ],
     products: ['jingliao-keyuan', 'wangzhan-huoyue-yonghu', '400-dianhua-yunying-huoke'],
-    article: { label: '精准数据怎么筛选：真实、活跃、对口', href: '/articles/jingzhun-shuju-zenme-shaixuan/' },
+    article: { label: '金融贷款精准客源怎么筛选：先核机构资质再分资金用途和用款时间', href: '/articles/jinrong-daikuan-jingzhun-keyuan/' },
   },
   {
     slug: 'bendi-fuwu',
@@ -147,7 +147,7 @@ export const INDUSTRIES: Industry[] = [
       { q: '怎么开始？', a: '加微信或 Telegram 说明品类、城市与半径，先小额试单验证下单，再加量。' },
     ],
     products: ['douyin-xiaohongshu-huoke', '400-dianhua-yunying-huoke', 'xiaochengxu-huoyue-yonghu'],
-    article: { label: '精准获客怎么做：先定人群，再找对口的人', href: '/articles/jingzhun-huoke/' },
+    article: { label: '本地服务精准客源怎么找：先画清服务半径再核上门时间', href: '/articles/bendi-fuwu-jingzhun-keyuan/' },
   },
   {
     slug: 'dianshang',
@@ -169,7 +169,7 @@ export const INDUSTRIES: Industry[] = [
       { q: '怎么开始？', a: '加微信或 Telegram 说明品类与目标人群，先小额试单验证成交，再加量。' },
     ],
     products: ['douyin-xiaohongshu-huoke', 'baidu-guangdiantong-kuaishou-youhua-maidian', 'jingliao-keyuan'],
-    article: { label: '精准客源是什么：指定平台活跃用户的筛选逻辑', href: '/articles/jingzhun-keyuan/' },
+    article: { label: '电商精准客源怎么筛选：高客单品类先核决策人和咨询深度', href: '/articles/dianshang-jingzhun-keyuan/' },
   },
   {
     slug: 'zhaoshang-jiameng',
@@ -191,7 +191,7 @@ export const INDUSTRIES: Industry[] = [
       { q: '怎么开始？', a: '加微信或 Telegram 说明项目、预算区间与开放城市，先小额试单验证到访，再加量。' },
     ],
     products: ['jingliao-keyuan', 'zhibojian-huoyue-yonghu', 'douyin-xiaohongshu-huoke'],
-    article: { label: '精聊客源和合规线索筛选有什么区别', href: '/articles/jingliao-keyuan-he-dianxiao-mingdan-qubie/' },
+    article: { label: '招商加盟精准客源怎么找：投资预算意向城市和开店时间三项先核', href: '/articles/zhaoshang-jiameng-jingzhun-keyuan/' },
   },
   {
     slug: 'lvsuo-anyuan',
@@ -421,7 +421,7 @@ export const INDUSTRIES: Industry[] = [
       { q: '怎么开始？', a: '加微信或 Telegram 说明品类、价格带与承接方式，先小额试单验证成交，再加量。' },
     ],
     products: ['jingliao-keyuan', 'zhibojian-huoyue-yonghu', 'douyin-xiaohongshu-huoke'],
-    article: { label: '精准客源是什么：指定平台活跃用户的筛选逻辑', href: '/articles/jingzhun-keyuan/' },
+    article: { label: '翡翠精准客源怎么筛选：手镯挂件原石分品类核预算与证书意向', href: '/articles/feicui-jingzhun-keyuan/' },
   },
   {
     slug: 'lvyou',
@@ -444,7 +444,7 @@ export const INDUSTRIES: Industry[] = [
       { q: '怎么开始？', a: '加微信或 Telegram 说明线路、目的地与承接能力，先小额试单验证咨询转化，再加量。' },
     ],
     products: ['jingliao-keyuan', 'douyin-xiaohongshu-huoke', 'xiaochengxu-huoyue-yonghu'],
-    article: { label: '精准获客怎么做：先定人群，再找对口的人', href: '/articles/jingzhun-huoke/' },
+    article: { label: '旅游精准客源怎么找：按目的地出行窗口和同行人数核预订意向', href: '/articles/lvyou-jingzhun-keyuan/' },
   },
   {
     slug: 'xiaobingzhong',
