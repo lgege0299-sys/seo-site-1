@@ -11,7 +11,8 @@ const url=new URL(Astro.url.pathname,Astro.site).href;
 const idx=PRODUCTS.findIndex(x=>x.slug===p.slug);
 const others=[1,2,3].map(n=>PRODUCTS[(idx+n)%PRODUCTS.length]);
 const relIndustries=INDUSTRIES.filter(i=>i.products.includes(p.slug));
-const faqs=[...p.faq,
+const reading=p.articles?.length?[...p.articles,p.article]:[p.article];
+const faqs=[...p.faq,{q:`${p.name}怎么用精准数据筛选？`,a:`先定${p.seoFocus||'行业、人群与意向'}等维度，再筛选主动咨询、授权留资并核验意向的人群；小额试单反馈对口程度后，再调整筛选口径加量。`},
  {q:`${p.name}怎么收费？`,a:'按行业、目标人群、筛选维度和每批交付量定价，没有一口价。先说明需求确认筛选口径后报价，建议先小额试单验证对口程度，退款条款合作前书面确认。'},
  {q:`${p.name}可以先试单吗？`,a:'可以先小额试单，看人群是否对口、能否直接沟通、意向比例如何；反馈后我们调整筛选，确认对了再加量。'},
 ];
@@ -27,7 +28,7 @@ const jsonLd=[
  <div class="hero">
   <div>
    <p class="eyebrow" style="margin-top:18px">产品目录</p>
-   <h1>{p.name}</h1>
+   <h1>{p.h1||p.name}</h1>
    <p class="lead">{p.tagline}</p>
    <p class="cta-row"><a class="btn" href="#contact">加微信咨询</a><a class="btn ghost" href="/products/">看全部产品</a></p>
   </div>
@@ -36,7 +37,7 @@ const jsonLd=[
 </section>
 
 <section class="block">
- <h2>{p.name}是什么</h2>
+ <h2>{p.name}是什么：{p.seoFocus}</h2>
  {p.intro.map(t=><p class="muted body">{t}</p>)}
 </section>
 
@@ -53,7 +54,7 @@ const jsonLd=[
 <section class="block">
  <h2>常见问题</h2>
  <div style="margin-top:16px">{faqs.map(f=><details class="card faq"><summary>{f.q}</summary><p class="muted">{f.a}</p></details>)}</div>
- <p style="margin-top:18px">延伸阅读：<a href={p.article.href}>{p.article.label}</a></p>
+ <p style="margin-top:18px">延伸阅读：{reading.map((a,i)=><>{i>0?'；':''}<a href={a.href}>{a.label}</a></>)}</p>
 </section>
 
 {relIndustries.length>0&&<section class="block">
@@ -74,7 +75,7 @@ const jsonLd=[
 
 <section class="block">
  <h2>其他产品</h2>
- <div class="grid c3" style="margin-top:20px">{others.map(o=><a class="card svc" href={`/products/${o.slug}/`}><div class="svc-icon">{o.icon}</div><h3>{o.name}</h3><p class="muted">{o.tagline}</p><span class="more">查看产品 →</span></a>)}</div>
+ <div class="grid c3" style="margin-top:20px">{others.map(o=><a class="card svc" href={`/products/${o.slug}/`}><div class="svc-icon">{o.icon}</div><h3>{o.name}｜精准获客产品</h3><p class="muted">{o.tagline}</p><span class="more">查看产品方案 →</span></a>)}</div>
 </section>
 
 <ComplianceBox />

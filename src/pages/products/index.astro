@@ -20,14 +20,14 @@ const jsonLd=[
  {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'首页',item:SITE_CONFIG.domain+'/'},{'@type':'ListItem',position:2,name:'产品目录',item:SITE_CONFIG.domain+'/products/'}]},
 ];
 ---
-<BaseLayout title="产品目录：精准获客与精准客源产品 | 昭兆帕科技" description="昭兆帕科技合规精准获客产品目录：指定App活跃用户、小程序活跃用户、直播间活跃用户、网站活跃用户、合规线索筛选与跟进、精聊客源、抖音小红书获客、400固话个人运营推广获客、百度广点通快手优化埋点。筛选授权留资人群，意向核验后交付。" keywords={['产品目录','精准客源','精准获客','精准数据','精聊客源']} jsonLd={jsonLd}>
+<BaseLayout title="精准获客产品目录：精准客源与精准数据筛选产品怎么选 | 昭兆帕科技" description="昭兆帕科技合规精准获客产品目录：指定App活跃用户、小程序活跃用户、直播间活跃用户、网站活跃用户、合规线索筛选与跟进、精聊客源、抖音小红书获客、400固话个人运营推广获客、百度广点通快手优化埋点。筛选授权留资人群，意向核验后交付。" keywords={['产品目录','精准客源','精准获客','精准数据','精聊客源']} jsonLd={jsonLd}>
 <section class="block">
  <nav class="muted" aria-label="面包屑"><a href="/">首页</a> / 产品目录</nav>
  <p class="eyebrow" style="margin-top:18px">产品目录</p>
- <h1>精准获客产品目录</h1>
+ <h1>精准获客产品目录：精准客源产品怎么选</h1>
  <p class="muted lead">不限行业。你指定 App、小程序、直播间或网站，我们通过平台广告与内容触达里面正在活跃的用户，筛选主动咨询、授权留资的人群，按行业做线索筛选与意向核验，整理成能精聊、能电话跟进的精准客源。不是推广 App，你要的是里面对口的人。</p>
  <div class="grid c3" style="margin-top:28px">
-  {PRODUCTS.map(p=><a class="card svc" href={`/products/${p.slug}/`}><div class="svc-icon">{p.icon}</div><h2>{p.name}</h2><p class="muted">{p.tagline}</p><span class="more">查看产品 →</span></a>)}
+  {PRODUCTS.map(p=><a class="card svc" href={`/products/${p.slug}/`}><div class="svc-icon">{p.icon}</div><h2>{p.name}｜精准客源</h2><p class="muted">{p.tagline}</p><span class="more">查看产品 →</span></a>)}
  </div>
 </section>
 <section class="block">

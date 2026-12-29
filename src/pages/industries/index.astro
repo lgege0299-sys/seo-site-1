@@ -17,14 +17,14 @@ const jsonLd=[
  {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))},
 ];
 ---
-<BaseLayout title="适用行业：各行业精准客源与精准获客 | 昭兆帕科技" description="昭兆帕科技适用行业：教育培训、房产、装修、医美、律所案源、口腔等20个行业精准客源，按行业维度筛选授权留资、意向已核验人群。不限行业。" keywords={['适用行业','精准客源','精准获客','精准数据','行业客源']} jsonLd={jsonLd}>
+<BaseLayout title="适用行业精准客源怎么找：20个行业精准数据筛选与精准获客 | 昭兆帕科技" description="昭兆帕科技适用行业：教育培训、房产、装修、医美、律所案源、口腔等20个行业精准客源，按行业维度筛选授权留资、意向已核验人群。不限行业。" keywords={['适用行业','精准客源','精准获客','精准数据','行业客源']} jsonLd={jsonLd}>
 <section class="block">
  <nav class="muted" aria-label="面包屑"><a href="/">首页</a> / 适用行业</nav>
  <p class="eyebrow" style="margin-top:18px">适用行业</p>
- <h1>不限行业，按行业找对口的人</h1>
+ <h1>适用行业精准客源：不限行业，按行业精准获客</h1>
  <p class="muted lead">行业不同，筛选维度不同：教育培训按课程人群和年龄段，房产按城市区域和购房意向，装修按交房节点和户型，医美按项目和到店半径，金融贷款按资质和需求，本地服务按服务半径，电商按品类和购买意向，招商加盟按投资预算和意向城市。核心都是先用精准数据把人群圈准，再交付主动咨询、授权留资、意向已核验的精准客源。点进你的行业，看筛选方式与适合的产品。</p>
  <div class="grid c3" style="margin-top:28px">
-  {INDUSTRIES.map(p=><a class="card svc" href={`/industries/${p.slug}/`}><div class="svc-icon">{p.icon}</div><h2>{p.name}精准客源</h2><p class="muted">{p.tagline}</p><span class="more">查看行业方案 →</span></a>)}
+  {INDUSTRIES.map(p=><a class="card svc" href={`/industries/${p.slug}/`}><div class="svc-icon">{p.icon}</div><h2>{p.name}精准客源怎么找</h2><p class="muted">{p.tagline}</p><span class="more">查看行业方案 →</span></a>)}
  </div>
 </section>
 <section class="block">

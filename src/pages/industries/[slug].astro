@@ -10,9 +10,11 @@ const {industry:p}=Astro.props;
 const url=new URL(Astro.url.pathname,Astro.site).href;
 const related=PRODUCTS.filter(x=>p.products.includes(x.slug));
 const idx=INDUSTRIES.findIndex(x=>x.slug===p.slug);const others=[1,2,3].map(n=>INDUSTRIES[(idx+n)%INDUSTRIES.length]);
+const faqs=[...p.faq,{q:`${p.name}精准客源怎么找才不跑偏？`,a:`先定${p.seoFocus||p.screening.join('、')}，再通过合规内容与投放触达活跃用户，只筛选主动咨询、授权留资并核验意向的人群；先小额试单看对口程度，再按承接能力加量。`}];
+const reading=p.articles?.length?p.articles:(p.article?[p.article]:[]);
 const jsonLd=[
  {'@context':'https://schema.org','@type':'Service',name:`${p.name}精准客源`,description:p.description,url,provider:{'@type':'Organization',name:SITE_CONFIG.name,url:SITE_CONFIG.domain},areaServed:'CN',serviceType:'精准客源'},
- {'@context':'https://schema.org','@type':'FAQPage',mainEntity:p.faq.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))},
+ {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))},
  {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'首页',item:SITE_CONFIG.domain+'/'},{'@type':'ListItem',position:2,name:'适用行业',item:SITE_CONFIG.domain+'/industries/'},{'@type':'ListItem',position:3,name:`${p.name}精准客源`,item:url}]},
 ];
 ---
@@ -22,7 +24,7 @@ const jsonLd=[
  <div class="hero">
   <div>
    <p class="eyebrow" style="margin-top:18px">适用行业 · {p.name}</p>
-   <h1>{p.name}精准客源</h1>
+   <h1>{p.h1||`${p.name}精准客源`}</h1>
    <p class="lead">{p.tagline}</p>
    <p class="cta-row"><a class="btn" href="#contact">加微信咨询</a><a class="btn ghost" href="/industries/">看全部行业</a></p>
   </div>
@@ -36,7 +38,7 @@ const jsonLd=[
 </section>
 
 <section class="block">
- <h2>{p.name}精准客源怎么做</h2>
+ <h2>{p.name}精准获客怎么做：{p.seoFocus}</h2>
  {p.intro.map(t=><p class="muted body">{t}</p>)}
 </section>
 
@@ -47,7 +49,7 @@ const jsonLd=[
 
 <section class="block">
  <h2>适合{p.name}的产品</h2>
- <div class="grid c3" style="margin-top:20px">{related.map(o=><a class="card svc" href={`/products/${o.slug}/`}><div class="svc-icon">{o.icon}</div><h3>{o.name}</h3><p class="muted">{o.tagline}</p><span class="more">查看产品 →</span></a>)}</div>
+ <div class="grid c3" style="margin-top:20px">{related.map(o=><a class="card svc" href={`/products/${o.slug}/`}><div class="svc-icon">{o.icon}</div><h3>{o.name}｜{p.name}精准获客</h3><p class="muted">{o.tagline}</p><span class="more">查看{p.name}适用产品 →</span></a>)}</div>
 </section>
 
 <section class="block">
@@ -58,13 +60,13 @@ const jsonLd=[
 
 <section class="block">
  <h2>常见问题</h2>
- <div style="margin-top:16px">{p.faq.map(f=><details class="card faq"><summary>{f.q}</summary><p class="muted">{f.a}</p></details>)}</div>
- {p.article && <p style="margin-top:18px">延伸阅读：<a href={p.article.href}>{p.article.label}</a></p>}
+ <div style="margin-top:16px">{faqs.map(f=><details class="card faq"><summary>{f.q}</summary><p class="muted">{f.a}</p></details>)}</div>
+ {reading.length>0&&<p style="margin-top:18px">延伸阅读：{reading.map((a,i)=><>{i>0?'；':''}<a href={a.href}>{a.label}</a></>)}</p>}
 </section>
 
 <section class="block">
  <h2>其他适用行业</h2>
- <div class="grid c3" style="margin-top:20px">{others.map(o=><a class="card svc" href={`/industries/${o.slug}/`}><div class="svc-icon">{o.icon}</div><h3>{o.name}精准客源</h3><p class="muted">{o.tagline}</p><span class="more">查看行业方案 →</span></a>)}</div>
+ <div class="grid c3" style="margin-top:20px">{others.map(o=><a class="card svc" href={`/industries/${o.slug}/`}><div class="svc-icon">{o.icon}</div><h3>{o.name}精准客源与精准获客</h3><p class="muted">{o.tagline}</p><span class="more">查看行业方案 →</span></a>)}</div>
 </section>
 
 <ComplianceBox />
