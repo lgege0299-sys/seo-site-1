@@ -58,3 +58,6 @@ imageAlt: "精准获客精准客源方法配图"
 ## 行业获客渠道实操指南
 
 [装修公司怎么找客户](/articles/zhuangxiu-gongsi-zenme-zhao-kehu/)、[教育培训机构招生渠道](/articles/jiaoyu-peixun-zhaosheng-qudao/)、[医美拓客方法](/articles/yimei-tuoke-fangfa/)、[房产中介怎么拓客](/articles/fangchan-zhongjie-zenme-tuoke/)、[律所案源怎么拓展](/articles/lvsuo-anyuan-tuozhan/)，每个行业先拆决策链再排渠道。
+## 有搜索需求的词优先看
+
+[销售线索怎么获取](/articles/xiaoshou-xiansuo-zenme-huoqu/)、[电销数据怎么筛选](/articles/dianxiao-shuju-zenme-shaixuan/)、[精准电销数据](/articles/jingzhun-dianxiao-shuju/)、[电销名单避坑](/articles/dianxiao-mingdan-bikeng/)，全部合规口径：授权留资、意向核验，不卖名单。
