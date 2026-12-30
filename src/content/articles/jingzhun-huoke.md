@@ -54,3 +54,7 @@ imageAlt: "精准获客精准客源方法配图"
 ## 产品长尾：抖音小红书获客怎么找客户与精聊客源怎么找客户
 
 商家常搜「抖音小红书获客怎么找客户」，本质是先定平台与人群，再做授权留资筛选，可对照[抖音小红书获客怎么找客户](/products/douyin-xiaohongshu-huoke/)的做法；如果承接方式更偏内容投流或电话跟进，再看[精聊客源怎么找客户](/products/jingliao-keyuan/)。两个渠道不要混着投，先小额试单看咨询是否对口、意向是否真实，再决定加量。多少钱、哪家好、靠谱吗这类问题，判断标准是合规渠道、授权留资、意向核验和试单反馈，而不是一口价承诺。
+
+## 行业获客渠道实操指南
+
+[装修公司怎么找客户](/articles/zhuangxiu-gongsi-zenme-zhao-kehu/)、[教育培训机构招生渠道](/articles/jiaoyu-peixun-zhaosheng-qudao/)、[医美拓客方法](/articles/yimei-tuoke-fangfa/)、[房产中介怎么拓客](/articles/fangchan-zhongjie-zenme-tuoke/)、[律所案源怎么拓展](/articles/lvsuo-anyuan-tuozhan/)，每个行业先拆决策链再排渠道。
