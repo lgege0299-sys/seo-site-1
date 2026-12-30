@@ -40,6 +40,8 @@ imageAlt: "房产精准客源筛选配图"
 
 交付形式上，可以按[精聊客源](/products/jingliao-keyuan/)的方式逐个沟通，也可以配合[合规线索筛选与跟进](/products/dianxiao-mingdan-rigong/)按节奏稳定交付，方便你安排顾问的跟进排班。
 
+带看前的完整核对清单，包括自住改善投资分型与首付月供拆分，可看[房产获客渠道与带看意愿筛选](/industries/fangchan/)；客户买房后紧接着的[装修交房节点与量房意愿筛选](/industries/zhuangxiu/)也是同一条决策链。
+
 ## 怎么开始更稳妥
 
 建议先小量验证再放大：把城市区域、楼盘类型、总价段、想指定的平台和每批能跟进的人数说清楚，先看一批客源的沟通质量和意向比例，确认对口后再提高交付量。这样既能控制试错成本，也能让筛选条件越调越准。整体思路可以参考[精准获客](/articles/jingzhun-huoke/)一文，教育行业的做法也可以看[教育培训精准客源](/articles/jiaoyu-peixun-jingzhun-keyuan/)。
