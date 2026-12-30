@@ -6,20 +6,25 @@ interface Props { title?: string; description?: string; keywords?: string[]; ogT
 const { title = SITE_CONFIG.defaultTitle, description = SITE_CONFIG.defaultDescription, keywords = ['精准获客','精准客源','精准数据'], ogType = 'website', jsonLd, noindex, lang = SITE_CONFIG.language, ogImage: ogImageProp, ogImageAlt } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(ogImageProp || '/og-image.png', Astro.site).href;
+// Organization 全站统一输出；页面已自带 Organization（如首页/品牌页/英文页）时不重复。
+const pageLd: any[] = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const hasOrg = pageLd.some((x: any) => x && x['@type'] === 'Organization');
+const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE_CONFIG.domain + '/#organization', name: SITE_CONFIG.name, alternateName: '无忧获客', url: SITE_CONFIG.domain, logo: SITE_CONFIG.domain + '/apple-touch-icon.png', sameAs: [SITE_CONFIG.telegramUrl], contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', url: SITE_CONFIG.telegramUrl } };
+const allLd = hasOrg ? pageLd : [orgLd, ...pageLd];
 ---
 <!doctype html>
 <html lang={lang}>
 <head>
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title><meta name="description" content={description} />{keywords && <meta name="keywords" content={keywords.join(',')} />}
-<link rel="canonical" href={canonical} /><link rel="alternate" hreflang={lang} href={canonical} /><link rel="alternate" hreflang="x-default" href={canonical} /><link rel="sitemap" href="/sitemap-index.xml" />
+{!noindex && <><link rel="canonical" href={canonical} /><link rel="alternate" hreflang={lang} href={canonical} /><link rel="alternate" hreflang="x-default" href={canonical} /></>}<link rel="sitemap" href="/sitemap-index.xml" />
 <meta property="og:type" content={ogType} /><meta property="og:url" content={canonical} />
 <meta property="og:title" content={title} /><meta property="og:description" content={description} />
 <meta property="og:site_name" content={SITE_CONFIG.name} /><meta property="og:locale" content={lang === 'en' ? 'en_US' : SITE_CONFIG.locale} />
 <meta property="og:image" content={ogImage} /><meta property="og:image:alt" content={ogImageAlt || "昭兆帕科技 · 精准客源 精准数据 精准获客"} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={ogImage} />
 <meta name="robots" content={noindex ? "noindex,follow" : "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"} /><link rel="icon" type="image/svg+xml" href="/favicon.svg" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/site.webmanifest" /><link rel="dns-prefetch" href="https://t.me" /><link rel="dns-prefetch" href="https://embed.tawk.to" />
 <meta name="theme-color" content={SITE_CONFIG.themeColor} />
-{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+<script type="application/ld+json" set:html={JSON.stringify(allLd)} />
 <style is:global>
 :root{--bg:#faf8f2;--ink:#2b2b2b;--muted:#54544e;--faint:#74746b;--card:#ffffff;--border:#2b2b2b;--accent:#e8502a;--accent2:#4353d6;--accent-soft:#fff0e8;--cta:#e8502a;--chip:#ffffff;--shadow:8px 8px 0 #2b2b2b;--shadow-sm:5px 5px 0 #2b2b2b;--radius:6px;--panel:#4353d6}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;line-height:1.85;font-size:16px;overflow-x:hidden}

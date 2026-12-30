@@ -4,8 +4,9 @@ import { getCollection } from 'astro:content';
 const jsonLd={'@context':'https://schema.org','@type':'ItemList',name:'精准获客专题文章',itemListElement:[]};
 const articles=(await getCollection('articles')).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf());
 jsonLd.itemListElement=articles.map((a,i)=>({'@type':'ListItem',position:i+1,name:a.data.title,url:'https://jingzhunkeyuan.com/articles/'+a.slug+'/'}));
+const breadcrumb={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'首页',item:'https://jingzhunkeyuan.com/'},{'@type':'ListItem',position:2,name:'专题文章',item:'https://jingzhunkeyuan.com/articles/'}]};
 ---
-<BaseLayout title="专题文章：精准获客、精准客源与精准数据 | 昭兆帕科技" description="围绕精准客源、精准数据、精准获客的专题文章：教育、房产、装修、医美等行业客源筛选方法、数据质量判断与精聊跟进技巧，持续更新。" jsonLd={jsonLd}>
+<BaseLayout title="专题文章：精准获客、精准客源与精准数据 | 昭兆帕科技" description="围绕精准客源、精准数据、精准获客的专题文章：教育、房产、装修、医美等行业客源筛选方法、数据质量判断与精聊跟进技巧，持续更新。" jsonLd={[jsonLd,breadcrumb]}>
 <section class="block"><p class="eyebrow">专题文章</p><h1>精准获客 · 精准客源 · 精准数据</h1>
 <div class="grid c3" style="margin-top:26px">{articles.map(a=><a class="card svc" href={`/articles/${a.slug}/`}>{a.data.image && <img class="thumb" src={a.data.image} alt={a.data.imageAlt || a.data.title} width="1200" height="630" loading="lazy" decoding="async" />}<h2>{a.data.title}</h2><p class="muted">{a.data.description}</p><span class="more">阅读文章 →</span></a>)}</div></section>
 </BaseLayout>

@@ -5,7 +5,7 @@ const title='服务条款与免责声明 | 昭兆帕科技';
 const description='昭兆帕科技服务条款与免责声明：合规精准获客服务范围、合作方式、效果说明与责任边界。';
 const jsonLd={'@context':'https://schema.org','@type':'WebPage',name:title,description,url:SITE_CONFIG.domain+'/terms/',inLanguage:'zh-Hans'};
 ---
-<BaseLayout title={title} description={description} keywords={['服务条款','免责声明','昭兆帕科技']} jsonLd={jsonLd}>
+<BaseLayout title={title} description={description} keywords={['服务条款','免责声明','昭兆帕科技']} jsonLd={[jsonLd,{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'首页',item:SITE_CONFIG.domain+'/'},{'@type':'ListItem',position:2,name:'服务条款',item:SITE_CONFIG.domain+'/terms/'}]}]}>
 <nav class="crumbs"><a href="/">首页</a> › <span aria-current="page">服务条款</span></nav>
 <section class="hero"><p class="eyebrow">服务条款</p><h1>服务条款与免责声明</h1><p class="lead">运营主体：昭兆帕科技。更新日期：2026-12-27。</p></section>
 <section class="block doc">

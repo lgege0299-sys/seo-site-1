@@ -18,6 +18,7 @@ const faqs=[...p.faq,{q:`${p.name}多少钱，哪家好、靠谱吗？`,a:`按�
  {q:`${p.name}可以先试单吗？`,a:'可以先小额试单，看人群是否对口、能否直接沟通、意向比例如何；反馈后我们调整筛选，确认对了再加量。'},
 ];
 const jsonLd=[
+ {'@context':'https://schema.org','@type':'Product',name:p.name,description:p.description,url,image:SITE_CONFIG.domain+'/og-image.png',category:'合规精准获客服务',brand:{'@type':'Organization','@id':SITE_CONFIG.domain+'/#organization',name:SITE_CONFIG.name,url:SITE_CONFIG.domain}},
  {'@context':'https://schema.org','@type':'Service',name:p.name,description:p.description,url,provider:{'@type':'Organization','@id':SITE_CONFIG.domain+'/#organization',name:SITE_CONFIG.name,url:SITE_CONFIG.domain},areaServed:{'@type':'Country',name:'中国'},serviceType:p.name,audience:{'@type':'BusinessAudience',audienceType:'不限行业商家'}},
  {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))},
  {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'首页',item:SITE_CONFIG.domain+'/'},{'@type':'ListItem',position:2,name:'产品目录',item:SITE_CONFIG.domain+'/products/'},{'@type':'ListItem',position:3,name:p.name,item:url}]},
