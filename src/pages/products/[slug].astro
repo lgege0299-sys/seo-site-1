@@ -12,11 +12,10 @@ const idx=PRODUCTS.findIndex(x=>x.slug===p.slug);
 const others=[1,2,3].map(n=>PRODUCTS[(idx+n)%PRODUCTS.length]);
 const relIndustries=INDUSTRIES.filter(i=>i.products.includes(p.slug));
 const reading=p.articles?.length?[...p.articles,p.article]:[p.article];
-const faqs=[...p.faq,{q:`${p.name}多少钱，哪家好、靠谱吗？`,a:`按行业、目标人群、筛选维度和每批交付量报价，没有一口价。靠谱的判断标准是合规渠道、授权留资、意向核验和先小额试单，退款条款合作前书面确认；不承诺效果、不编价格。`},{q:`用${p.name}拓客找客户，销售线索怎么筛？`,a:`先定${p.seoFocus||'行业与人群'}，再以合规内容与投放触达，筛选主动咨询、授权留资的销售线索并核验意向，避免未经授权的名单。`},{q:`${p.name}怎么用精准数据筛选？`,a:`先定${p.seoFocus||'行业、人群与意向'}等维度，再筛选主动咨询、授权留资并核验意向的人群；小额试单反馈对口程度后，再调整筛选口径加量。`},
+const faqs=p.faqComplete?p.faq:[...p.faq,{q:`${p.name}多少钱，哪家好、靠谱吗？`,a:`按行业、目标人群、筛选维度和每批交付量报价，没有一口价。靠谱的判断标准是合规渠道、授权留资、意向核验和先小额试单，退款条款合作前书面确认；不承诺效果、不编价格。`},{q:`用${p.name}拓客找客户，销售线索怎么筛？`,a:`先定${p.seoFocus||'行业与人群'}，再以合规内容与投放触达，筛选主动咨询、授权留资的销售线索并核验意向，避免未经授权的名单。`},{q:`${p.name}怎么用精准数据筛选？`,a:`先定${p.seoFocus||'行业、人群与意向'}等维度，再筛选主动咨询、授权留资并核验意向的人群；小额试单反馈对口程度后，再调整筛选口径加量。`},
  {q:`${p.name}怎么收费？`,a:'按行业、目标人群、筛选维度和每批交付量定价，没有一口价。先说明需求确认筛选口径后报价，建议先小额试单验证对口程度，退款条款合作前书面确认。'},
  {q:`${p.name}怎么选获客渠道？`,a:`先看你的客户集中在哪个平台、承接方式是私聊还是电话，再选对应产品；不确定就说明行业与人群，我们帮你对口径，先小额试单验证。`},
- {q:`${p.name}可以先试单吗？`,a:'可以先小额试单，看人群是否对口、能否直接沟通、意向比例如何；反馈后我们调整筛选，确认对了再加量。'},
-];
+ {q:`${p.name}可以先试单吗？`,a:'可以先小额试单，看人群是否对口、能否直接沟通、意向比例如何；反馈后我们调整筛选，确认对了再加量。'}];
 const jsonLd=[
  {'@context':'https://schema.org','@type':'Product',name:p.name,description:p.description,url,image:SITE_CONFIG.domain+'/og-image.png',category:'合规精准获客服务',brand:{'@type':'Organization','@id':SITE_CONFIG.domain+'/#organization',name:SITE_CONFIG.name,url:SITE_CONFIG.domain}},
  {'@context':'https://schema.org','@type':'Service',name:p.name,description:p.description,url,provider:{'@type':'Organization','@id':SITE_CONFIG.domain+'/#organization',name:SITE_CONFIG.name,url:SITE_CONFIG.domain},areaServed:{'@type':'Country',name:'中国'},serviceType:p.name,audience:{'@type':'BusinessAudience',audienceType:'不限行业商家'}},
@@ -31,7 +30,7 @@ const jsonLd=[
   <div>
    <p class="eyebrow" style="margin-top:18px">产品目录</p>
    <h1>{p.h1||p.name}</h1>
-   <p class="lead">{p.tagline}</p>
+   <p class="lead">{p.bluf||p.tagline}</p>
    <p class="cta-row"><a class="btn" href="#contact">加微信咨询</a><a class="btn ghost" href="/products/">看全部产品</a></p>
   </div>
   <div class="hero-img"><img src="/images/hero.svg" alt={`${p.name}精准客源服务插画`} width="640" height="640" fetchpriority="high" /></div>
@@ -43,15 +42,25 @@ const jsonLd=[
  {p.intro.map(t=><p class="muted body">{t}</p>)}
 </section>
 
-<section class="block">
+{p.points&&p.points.map(pt=><section class="block"><h2>{pt.h}</h2><p class="muted body">{pt.body}</p></section>)}
+
+{p.compare&&<section class="block">
+ <h2>{p.name}与买名单、抓取、加粉的区别：5项对比</h2>
+ <table><thead><tr>{p.compare.head.map(h=><th>{h}</th>)}</tr></thead><tbody>
+ {p.compare.rows.map(r=><tr>{r.map((c,i)=>i===0?<td><strong>{c}</strong></td>:<td>{c}</td>)}</tr>)}
+ </tbody></table>
+ <p class="muted body">{p.compare.note}</p>
+</section>}
+
+{!p.points&&<section class="block">
  <h2>服务特点</h2>
  <ul class="checks">{p.features.map(f=><li>{f}</li>)}</ul>
-</section>
+</section>}
 
-<section class="block">
+{!p.points&&<section class="block">
  <h2>适合谁</h2>
  <div class="grid c3" style="margin-top:20px">{p.suitable.map(s=><div class="card"><h3>{s}</h3></div>)}</div>
-</section>
+</section>}
 
 {p.longTail&&<section class="block">
  <h2>{p.name}长尾需求：怎么找客户、怎么选渠道</h2>
@@ -59,7 +68,7 @@ const jsonLd=[
  <div class="grid c3" style="margin-top:20px">{p.longTail.map(t=><div class="card"><h3>{t.term}</h3><p class="muted">{t.note}。授权留资、意向核验后交付。</p></div>)}</div>
 </section>}
 
-<section class="block">
+{!p.compare&&<section class="block">
  <h2>{p.name}对比与承接流程表：3步判断适不适合</h2>
  <table><thead><tr><th>环节</th><th>看什么</th><th>判断标准</th></tr></thead><tbody>
  <tr><td>第1步 定人群</td><td>{p.seoFocus}</td><td>行业与人群口径写清</td></tr>
@@ -67,7 +76,7 @@ const jsonLd=[
  <tr><td>第3步 试单</td><td>小批沟通对口程度</td><td>先小额试单，再按承接能力加量</td></tr>
  <tr><td>报价判断</td><td>筛选维度、地域与每批交付量</td><td>按维度报价，退款条款书面确认，不编一口价、不承诺效果</td></tr>
  </tbody></table>
-</section>
+</section>}
 
 <section class="block">
  <h2>常见问题</h2>
@@ -87,7 +96,7 @@ const jsonLd=[
   <div class="card step"><span>1</span><h3>说明需求</h3><p class="muted">行业、目标人群与每批的量。</p></div>
   <div class="card step"><span>2</span><h3>确认筛选与报价</h3><p class="muted">确认口径、交付方式与条款。</p></div>
   <div class="card step"><span>3</span><h3>小额试单</h3><p class="muted">小批验证对口程度与意向。</p></div>
-  <div class="card step"><span>4</span><h3>加量调整</h3><p class="muted">按反馈调整筛选，稳定交付。</p></div>
+  <div class="card step"><span>4</span><h3>加量调整</h3><p class="muted">按反馈调整筛选口径后交付。</p></div>
  </div>
 </section>
 
