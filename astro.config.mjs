@@ -10,7 +10,7 @@ for (const f of readdirSync('./src/content/articles')) {
 const latest = Object.values(lastmod).sort().pop();
 export default defineConfig({
   site: 'https://jingzhunkeyuan.com',
-  integrations: [sitemap({ serialize(item) {
+  integrations: [sitemap({ filter: (page) => !page.includes('/lp/'), serialize(item) {
     const path = new URL(item.url).pathname;
     if (lastmod[path]) item.lastmod = lastmod[path]; else delete item.lastmod;
     return item;

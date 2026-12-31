@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ComplianceBox from '../components/ComplianceBox.astro';
+import ContactBox from '../components/ContactBox.astro';
+import { SITE_CONFIG } from '../config/site';
+const title = '精准客源·精准获客服务 | 昭兆帕科技';
+const description = '合规精准获客：通过平台广告与内容触达指定 App、小程序、直播间与网站活跃用户，筛选主动咨询、授权留资人群并核验意向。可申请免费测试，按行业确认。不做个人信息买卖。';
+const faqs = [
+  ['你们提供的是什么服务？','我们提供合规精准获客服务：通过平台广告与内容触达指定 App、小程序、直播间和网站内的活跃用户，筛选主动咨询、授权留资的人群，再做意向核验，整理为可跟进的精准客源。不是推广 App 本身，也不买卖个人信息。'],
+  ['可以先免费测试吗？','可以申请免费测试，具体方式按行业和目标人群确认。先告诉我们行业、想触达的平台和每批需要的量，我们确认口径后再安排。'],
+  ['怎么收费？','按行业、目标人群、筛选维度和每批数量确认，没有统一价。建议先小额试单验证人群对口程度，交付口径、数量与退款条款在合作前书面确认。'],
+  ['适合哪些行业？','不限行业，教育培训、房产、装修、医美、金融贷款、招商加盟、律所案源等都可按目标人群定制筛选口径。前提是团队能承接咨询并回传沟通结果。'],
+  ['你们会提供未经授权的名单吗？','不会。我们不买卖个人信息、不提供未经授权名单、不抓取平台用户数据、不做账号匹配手机号。凡是要求绕过授权的合作，我们直接拒绝。'],
+];
+const jsonLd = { '@context':'https://schema.org','@type':'FAQPage', mainEntity: faqs.map(([q,a])=>({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } })) };
+const industries = [['教育培训','/industries/jiaoyu-peixun/'],['房产','/industries/fangchan/'],['装修','/industries/zhuangxiu/'],['医美','/industries/yimei/'],['金融贷款','/industries/jinrong-daikuan/'],['招商加盟','/industries/zhaoshang-jiameng/'],['律所案源','/industries/lvsuo-anyuan/'],['口腔','/industries/kouqiang/'],['全部行业','/industries/']];
+---
+<BaseLayout title={title} description={description} keywords={['精准客源','精准获客','精准数据','销售线索']} jsonLd={jsonLd} noindex={true}>
+<section class="block hero">
+<p class="eyebrow">合规精准获客 · 昭兆帕科技</p>
+<h1>找精准客源，先核验意向<br/>再谈<span class="grad">精准获客</span></h1>
+<p class="lead">通过平台广告与内容，触达指定 <strong>App、小程序、直播间、网站</strong> 里的活跃用户；只筛选<strong>主动咨询、授权留资</strong>的人群，核验需求、预算与时间节点，整理为可精聊、可跟进的精准客源。</p>
+<div class="cta-row">
+<a class="btn" href="#contact" data-cta="wechat-hero">加微信咨询</a>
+<a class="btn ghost" href={SITE_CONFIG.telegramUrl} target="_blank" rel="noopener" data-cta="telegram-hero">Telegram 咨询</a>
+</div>
+<ul class="trust">
+<li>授权留资</li><li>意向核验</li><li>可申请免费测试（按行业确认）</li><li>先小额试单</li><li>不做个人信息买卖</li>
+</ul>
+</section>
+
+<section class="block">
+<p class="eyebrow">为什么先核验</p><h2>量大不等于精准，跟进成本才是真成本</h2>
+<div class="grid c3" style="margin-top:24px">
+<div class="card"><h3>人群不对口</h3><p class="muted">只看数量、不看行业与需求阶段，销售时间耗在无效沟通上。先定目标人群和筛选维度，再谈量。</p></div>
+<div class="card"><h3>意向没确认</h3><p class="muted">留过资不等于现在想买。我们按需求、预算、时间节点核验意向，优先交付已沟通确认的线索。</p></div>
+<div class="card"><h3>来源说不清</h3><p class="muted">来源与授权口径不清，后续跟进有合规风险。我们在合作前逐项说清来源、口径与边界。</p></div>
+</div>
+</section>
+
+<section class="block">
+<p class="eyebrow">合作流程</p><h2>四步开始，先验证再放大</h2>
+<div class="grid c4" style="margin-top:24px">
+<div class="card"><h3>01 说清需求</h3><p class="muted">行业、目标人群、想触达的平台、每批需要的量。</p></div>
+<div class="card"><h3>02 确认口径</h3><p class="muted">筛选维度、交付形式、数量与退款条款，合作前书面确认。</p></div>
+<div class="card"><h3>03 小批验证</h3><p class="muted">可申请免费测试或先小额试单，看沟通质量与意向比例。</p></div>
+<div class="card"><h3>04 反馈放大</h3><p class="muted">按跟进结果调整筛选口径，对口了再逐步放大。</p></div>
+</div>
+</section>
+
+<section class="block">
+<p class="eyebrow">适用行业</p><h2>不限行业，按目标人群定制</h2>
+<div class="link-chips">{industries.map(([label,href])=><a class="chip-link" href={href}>{label}</a>)}</div>
+<table>
+<thead><tr><th>对比项</th><th>合规精准获客（我们）</th><th>低价买名单</th></tr></thead>
+<tbody>
+<tr><td>来源</td><td>平台广告与内容，用户主动咨询、授权留资</td><td>来源与授权往往说不清</td></tr>
+<tr><td>意向</td><td>核验需求、预算与时间节点后交付</td><td>未沟通，意向未知</td></tr>
+<tr><td>跟进成本</td><td>先小批验证对口程度再放大</td><td>量大但无效沟通多</td></tr>
+<tr><td>合规风险</td><td>边界写清，禁触红线直接拒绝</td><td>个人信息与授权风险高</td></tr>
+</tbody>
+</table>
+</section>
+
+<ComplianceBox />
+
+<section class="block">
+<p class="eyebrow">常见问题</p><h2>咨询前先看这几条</h2>
+<div style="margin-top:20px">
+{faqs.map(([q,a])=><details class="card faq"><summary>{q}</summary><p class="muted">{a}</p></details>)}
+</div>
+</section>
+
+<ContactBox />
+<p class="muted small">本页为广告投放落地页。服务口径以咨询确认结果为准；不承诺保证成交或违规效果。隐私与条款见 <a href="/privacy/">隐私政策</a>、<a href="/terms/">服务条款</a>，品牌事实见 <a href="/brand/">昭兆帕科技</a>。</p>
+</BaseLayout>
+<style>
+.hero{padding-top:56px}.lead{font-size:1.15rem;max-width:860px;margin-top:20px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 18px}
+.trust{display:flex;gap:10px;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+.trust li{background:#fff;border:2.5px solid #2b2b2b;border-radius:999px;padding:6px 16px;font-weight:900;box-shadow:3px 3px 0 #2b2b2b}
+.faq{margin-bottom:14px}.faq summary{cursor:pointer;font-weight:900;font-size:1.05rem;min-height:44px}
+.small{font-size:.9rem;margin:28px 0 8px}
+@media(max-width:640px){.hero{padding-top:28px}.cta-row .btn{width:100%}}
+</style>
+<script is:inline>
+(function(){
+  var p=new URLSearchParams(location.search);
+  var src=p.get('utm_source')||p.get('gclid')||'';
+  if(src){try{sessionStorage.setItem('lp_source',src);}catch(e){}}
+  document.querySelectorAll('[data-cta]').forEach(function(el){
+    el.addEventListener('click',function(){
+      window.dataLayer=window.dataLayer||[];
+      window.dataLayer.push({event:'lp_cta_click',cta:el.getAttribute('data-cta'),source:src||'direct'});
+    });
+  });
+})();
+</script>
