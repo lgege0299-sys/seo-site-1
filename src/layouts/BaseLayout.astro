@@ -24,6 +24,10 @@ const allLd = hasOrg ? pageLd : [orgLd, ...pageLd];
 <meta property="og:image" content={ogImage} /><meta property="og:image:alt" content={ogImageAlt || "昭兆帕科技 · 精准客源 精准数据 精准获客"} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={ogImage} />
 <meta name="robots" content={noindex ? "noindex,follow" : "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"} /><link rel="icon" type="image/svg+xml" href="/favicon.svg" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/site.webmanifest" /><link rel="dns-prefetch" href="https://t.me" />{!hideTawk && <link rel="dns-prefetch" href="https://embed.tawk.to" />}
 <meta name="theme-color" content={SITE_CONFIG.themeColor} />
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18667710835"></script>
+<script is:inline>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18667710835');
+</script>
 <script type="application/ld+json" set:html={JSON.stringify(allLd)} />
 <style is:global>
 :root{--bg:#faf8f2;--ink:#2b2b2b;--muted:#54544e;--faint:#74746b;--card:#ffffff;--border:#2b2b2b;--accent:#e8502a;--accent2:#4353d6;--accent-soft:#fff0e8;--cta:#e8502a;--chip:#ffffff;--shadow:8px 8px 0 #2b2b2b;--shadow-sm:5px 5px 0 #2b2b2b;--radius:6px;--panel:#4353d6}
@@ -85,5 +89,14 @@ table{width:100%;border-collapse:collapse;margin:20px 0;font-size:.98rem;display
   });
 })();
 </script>}
+<script is:inline>
+// Google Ads 转化：只在联系点击时触发（Telegram/加微信入口/复制微信号/电话/邮件），页面打开不触发；同一会话只计一次防重复。
+document.addEventListener('click',function(e){
+  var el=e.target.closest('a[href*="t.me/"],a[href$="#contact"],a[href^="mailto:"],a[href^="tel:"],button.copy-btn:not(.diag-btn)');
+  if(!el)return;
+  try{if(sessionStorage.getItem('ads_contact_conversion'))return;sessionStorage.setItem('ads_contact_conversion','1');}catch(err){}
+  if(typeof gtag==='function'){gtag('event','conversion',{'send_to':'AW-18667710835/lYW_CK6AntkdEPPSusVF','value':1.0,'currency':'USD'});}
+},true);
+</script>
 </body>
 </html>
