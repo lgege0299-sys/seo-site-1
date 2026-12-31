@@ -29,7 +29,7 @@ const services=[
 const industries=INDUSTRIES.map(i=>[i.name+'精准客源',`/industries/${i.slug}/`]);
 const jsonLd=[
  {'@context':'https://schema.org','@type':'WebSite',name:SITE_CONFIG.name,url:SITE_CONFIG.domain},
- {'@context':'https://schema.org','@type':'Organization',name:SITE_CONFIG.name,url:SITE_CONFIG.domain,sameAs:[SITE_CONFIG.telegramUrl],contactPoint:{'@type':'ContactPoint',contactType:'customer service',url:SITE_CONFIG.telegramUrl}},
+ {'@context':'https://schema.org','@type':'Organization',name:SITE_CONFIG.name,url:SITE_CONFIG.domain,sameAs:SITE_CONFIG.sameAs,contactPoint:{'@type':'ContactPoint',contactType:'customer service',url:SITE_CONFIG.telegramUrl}},
  {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))},
 ];
 ---

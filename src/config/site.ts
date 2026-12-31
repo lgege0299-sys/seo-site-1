@@ -8,6 +8,7 @@ export const SITE_CONFIG = {
   wechat: 'HYLYL82',
   telegram: '@lover708',
   telegramUrl: 'https://t.me/lover708',
+  sameAs: ['https://t.me/lover708','https://x.com/JingzhunKeyuan','https://www.youtube.com/channel/UCciGJu6dCCTZx9F0V1S0F-w','https://github.com/lgege0299-sys/seo-site-1','https://www.crunchbase.com/organization/%E6%98%AD%E5%85%95%E5%B8%95%E7%A7%91%E6%8A%80'],
   nav: [
     { label: '首页', href: '/' },
     { label: '产品目录', href: '/products/' },

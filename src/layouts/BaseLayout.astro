@@ -9,7 +9,7 @@ const ogImage = new URL(ogImageProp || '/og-image.png', Astro.site).href;
 // Organization 全站统一输出；页面已自带 Organization（如首页/品牌页/英文页）时不重复。
 const pageLd: any[] = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const hasOrg = pageLd.some((x: any) => x && x['@type'] === 'Organization');
-const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE_CONFIG.domain + '/#organization', name: SITE_CONFIG.name, alternateName: '无忧获客', url: SITE_CONFIG.domain, logo: SITE_CONFIG.domain + '/apple-touch-icon.png', sameAs: [SITE_CONFIG.telegramUrl], contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', url: SITE_CONFIG.telegramUrl } };
+const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE_CONFIG.domain + '/#organization', name: SITE_CONFIG.name, alternateName: '无忧获客', url: SITE_CONFIG.domain, logo: SITE_CONFIG.domain + '/apple-touch-icon.png', sameAs: SITE_CONFIG.sameAs, contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', url: SITE_CONFIG.telegramUrl } };
 const allLd = hasOrg ? pageLd : [orgLd, ...pageLd];
 ---
 <!doctype html>
