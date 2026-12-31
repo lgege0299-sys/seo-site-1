@@ -4,10 +4,10 @@ import ComplianceBox from '../components/ComplianceBox.astro';
 import ContactBox from '../components/ContactBox.astro';
 import { SITE_CONFIG } from '../config/site';
 const title = '精准客源·精准获客服务 | 昭兆帕科技';
-const description = '合规精准获客：通过平台广告与内容触达指定 App、小程序、直播间与网站活跃用户，筛选主动咨询、授权留资人群并核验意向。可申请免费测试，按行业确认。不做个人信息买卖。';
+const description = '合规精准获客：通过平台广告与内容触达指定 App、小程序、直播间与网站活跃用户，筛选主动咨询、授权留资人群并核验意向。按行业确认筛选口径，先小额试单验证对口程度。不做个人信息买卖。';
 const faqs = [
   ['你们提供的是什么服务？','我们提供合规精准获客服务：通过平台广告与内容触达指定 App、小程序、直播间和网站内的活跃用户，筛选主动咨询、授权留资的人群，再做意向核验，整理为可跟进的精准客源。不是推广 App 本身，也不买卖个人信息。'],
-  ['可以先免费测试吗？','可以申请免费测试，具体方式按行业和目标人群确认。先告诉我们行业、想触达的平台和每批需要的量，我们确认口径后再安排。'],
+  ['怎么开始合作？','先告诉我们行业、目标人群、想触达的平台和每批需要的量，我们确认筛选口径、交付形式与价格后，先小额试单验证对口程度，再决定是否放大。'],
   ['怎么收费？','按行业、目标人群、筛选维度和每批数量确认，没有统一价。建议先小额试单验证人群对口程度，交付口径、数量与退款条款在合作前书面确认。'],
   ['适合哪些行业？','不限行业，教育培训、房产、装修、医美、金融贷款、招商加盟、律所案源等都可按目标人群定制筛选口径。前提是团队能承接咨询并回传沟通结果。'],
   ['你们会提供未经授权的名单吗？','不会。我们不买卖个人信息、不提供未经授权名单、不抓取平台用户数据、不做账号匹配手机号。凡是要求绕过授权的合作，我们直接拒绝。'],
@@ -18,14 +18,14 @@ const industries = [['教育培训','/industries/jiaoyu-peixun/'],['房产','/in
 <BaseLayout title={title} description={description} keywords={['精准客源','精准获客','精准数据','销售线索']} jsonLd={jsonLd} noindex={true}>
 <section class="block hero">
 <p class="eyebrow">合规精准获客 · 昭兆帕科技</p>
-<h1>需要精准客源？<br/>先<span class="grad">免费测试</span>再合作</h1>
+<h1>销售没客户？<br/><span class="grad">精准客源</span>直接找对人</h1>
 <p class="lead">销售没客户、广告没咨询？告诉我们你的行业，我们触达指定 <strong>App、小程序、直播间、网站</strong> 里的活跃用户，只筛选<strong>主动咨询、授权留资</strong>的人群，核验意向后交付可精聊、可跟进的精准客源。先小额试单，效果对口再放大。</p>
 <div class="cta-row">
-<a class="btn" href="#contact" data-cta="wechat-hero">加微信申请免费测试</a>
+<a class="btn" href="#contact" data-cta="wechat-hero">加微信咨询精准客源</a>
 <a class="btn ghost" href={SITE_CONFIG.telegramUrl} target="_blank" rel="noopener" data-cta="telegram-hero">Telegram 咨询</a>
 </div>
 <ul class="trust">
-<li>授权留资</li><li>意向核验</li><li>可申请免费测试（按行业确认）</li><li>先小额试单</li><li>不做个人信息买卖</li>
+<li>授权留资</li><li>意向核验</li><li>按行业确认口径</li><li>先小额试单</li><li>不做个人信息买卖</li>
 </ul>
 </section>
 
@@ -43,7 +43,7 @@ const industries = [['教育培训','/industries/jiaoyu-peixun/'],['房产','/in
 <div class="grid c4" style="margin-top:24px">
 <div class="card"><h3>01 说清需求</h3><p class="muted">行业、目标人群、想触达的平台、每批需要的量。</p></div>
 <div class="card"><h3>02 确认口径</h3><p class="muted">筛选维度、交付形式、数量与退款条款，合作前书面确认。</p></div>
-<div class="card"><h3>03 小批验证</h3><p class="muted">可申请免费测试或先小额试单，看沟通质量与意向比例。</p></div>
+<div class="card"><h3>03 小批验证</h3><p class="muted">先小额试单，看沟通质量与意向比例，对口再放大。</p></div>
 <div class="card"><h3>04 反馈放大</h3><p class="muted">按跟进结果调整筛选口径，对口了再逐步放大。</p></div>
 </div>
 </section>

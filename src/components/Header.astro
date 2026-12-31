@@ -15,7 +15,7 @@ const searchIndex = [
   ...articles.map(a => ({ t: a.data.title, d: a.data.description + ' ' + (a.data.keywords || []).join(' '), u: `/articles/${a.slug}/`, k: '文章' })),
   { t: '关于我们 · 昭兆帕科技', d: '昭兆帕科技 精准客源 精准数据 精准获客 精聊客源 公司介绍', u: '/about/', k: '页面' },
   { t: '联系我们 · 微信 HYLYL82', d: '微信 HYLYL82 Telegram @lover708 咨询客源', u: '/#contact', k: '联系' },
-];
+].map(x => ({ ...x, t: x.t.replaceAll('免费测试', '试单验证'), d: x.d.replaceAll('可先申请免费测试', '先小额试单验证').replaceAll('可申请免费测试', '先小额试单验证').replaceAll('先免费测试', '先小额试单验证').replaceAll('免费测试', '试单验证') }));
 ---
 <header><div class="container bar">
 <a class="brand" href="/"><span class="mark">昭</span><span>{SITE_CONFIG.name}<small>ZHAOZHAOPA TECH</small></span></a>
