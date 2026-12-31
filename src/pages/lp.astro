@@ -15,7 +15,7 @@ const faqs = [
 const jsonLd = { '@context':'https://schema.org','@type':'FAQPage', mainEntity: faqs.map(([q,a])=>({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } })) };
 const industries = [['教育培训','/industries/jiaoyu-peixun/'],['房产','/industries/fangchan/'],['装修','/industries/zhuangxiu/'],['医美','/industries/yimei/'],['金融贷款','/industries/jinrong-daikuan/'],['招商加盟','/industries/zhaoshang-jiameng/'],['律所案源','/industries/lvsuo-anyuan/'],['口腔','/industries/kouqiang/'],['全部行业','/industries/']];
 ---
-<BaseLayout title={title} description={description} keywords={['精准客源','精准获客','精准数据','销售线索']} jsonLd={jsonLd} noindex={true}>
+<BaseLayout title={title} description={description} keywords={['精准客源','精准获客','精准数据','销售线索']} jsonLd={jsonLd} noindex={true} hideTawk={true}>
 <section class="block hero">
 <p class="eyebrow">合规精准获客 · 昭兆帕科技</p>
 <h1>销售没客户？<br/><span class="grad">精准客源</span>直接找对人</h1>
